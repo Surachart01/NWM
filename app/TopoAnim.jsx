@@ -24,7 +24,7 @@ export default function TopoAnim({spec}){
   function offs(i){const [a,b,,,off]=S.links[i];if(!off)return {x:0,y:0};const A=N[a],B=N[b],dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy)||1;return {x:-dy/l*off,y:dx/l*off}}
   function ends(i){const [a,b]=S.links[i],A=N[a],B=N[b],o=offs(i);return {x1:A.x+o.x,y1:A.y+o.y,x2:B.x+o.x,y2:B.y+o.y}}
   return <section className="ip-demo topo-anim" aria-label={S.title}>
-    <div className="ip-demo-heading"><Film size={19}/><h2>{S.title}</h2><span>ภาพเคลื่อนไหว · กดเล่นหรือกดถัดไปทีละขั้น</span></div>
+    <div className="ip-demo-heading"><Film size={19}/><h2>{S.title}</h2>{!S.static&&<span>ภาพเคลื่อนไหว · กดเล่นหรือกดถัดไปทีละขั้น</span>}</div>
     {S.legend&&<div className="topo-legend">{S.legend.map(([c,t])=><span key={t}><i style={{background:c}}/>{t}</span>)}</div>}
     <p className="topo-scroll-hint">เลื่อนภาพไปด้านข้างเพื่อดูให้ครบ</p><div className="topo-frame" tabIndex={0} aria-label="ภาพจำลอง เลื่อนแนวนอนได้บนจอเล็ก">
       <svg viewBox={`0 0 ${S.w} ${S.h}`} className="topo-svg" role="img" aria-label={cur.title}>
@@ -47,7 +47,7 @@ export default function TopoAnim({spec}){
           <text x={20} y={5} className="topo-drop-label">{d.label}</text></g>})}
       </svg>
     </div>
-    <div className="ip-explanation" aria-live="polite"><strong>{String(step+1).padStart(2,'0')} · {cur.title}</strong><p><Explain>{cur.text}</Explain></p></div>
+    {!S.static&&<><div className="ip-explanation" aria-live="polite"><strong>{String(step+1).padStart(2,'0')} · {cur.title}</strong><p><Explain>{cur.text}</Explain></p></div>
     {table&&<div className="topo-table"><span>{table.title}</span><div className="table-wrap"><table><thead><tr>{table.headers.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{table.rows.map((r,i)=><tr key={i} className={cur.table.hl===i?'topo-row-hl':''}>{r.map((c,j)=><td key={j}>{c}</td>)}</tr>)}</tbody></table></div></div>}
     <div className="ip-controls">
       <button className="primary-button" onClick={()=>{if(step===max)setStep(0);setPlaying(!playing)}}>{playing?<Pause size={17}/>:<Play size={17}/>} {playing?'หยุดชั่วคราว':'เล่นอนิเมชัน'}</button>
@@ -55,6 +55,6 @@ export default function TopoAnim({spec}){
       <span>ขั้น {step+1} / {max+1}</span>
       <button className="icon-button" aria-label="ขั้นถัดไป" disabled={step===max} onClick={()=>{setPlaying(false);setStep(s=>s+1)}}><ArrowRight size={18}/></button>
       <button className="icon-button" aria-label="เริ่มภาพเคลื่อนไหวใหม่" onClick={()=>{setStep(0);setPlaying(false)}}><RotateCcw size={17}/></button>
-    </div>
+    </div></>}
   </section>;
 }

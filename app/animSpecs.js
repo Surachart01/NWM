@@ -141,6 +141,11 @@ steps:[
 {down:[1],moves:[{from:'R2',to:'B1',label:'ping'}],hl:['A1','B1'],table:{name:'o2',hl:0},title:'สรุป',text:'Static Route ง่ายและควบคุมได้ชัดเจน แต่เมื่อเส้นทางเปลี่ยนต้องแก้เอง เหมาะกับเครือข่ายเล็กหรือสาขาที่มีทางออกทางเดียว Dynamic Routing ปรับตัวเองอัตโนมัติ เหมาะกับเครือข่ายใหญ่ที่มีหลายเส้นทาง'}
 ]},
 
+lab4Topo:{static:true,title:'แผนผัง Lab 4: สำนักงานใหญ่และสาขา',w:860,h:400,legend:[[vlanColor[10],'VLAN 10 · 192.168.10.0/24'],[vlanColor[20],'VLAN 20 · 192.168.20.0/24'],['#5b4636','Trunk'],['#9aa89f','สายระหว่าง Router และวงสาขา']],
+nodes:[{id:'A1',x:75,y:100,label:'PC-A1',sub:'192.168.10.11',v:10},{id:'M1',x:75,y:280,label:'PC-M1',sub:'192.168.20.11',v:20},{id:'S1',x:215,y:190,label:'SW1',sub:'จาก Lab 3',w:46},{id:'R1',x:370,y:190,label:'R1',sub:'สำนักงานใหญ่',w:66},{id:'R2',x:615,y:190,label:'R2 (ใหม่)',sub:'สาขา',w:66},{id:'S3',x:615,y:320,label:'SW3 (ใหม่)',sub:'',w:58},{id:'B1',x:765,y:320,label:'PC-B1 (ใหม่)',sub:'192.168.30.11',w:66}],
+links:[['A1','S1','',10],['M1','S1','',20],['S1','R1','Trunk','trunk'],['R1','R2','วง 192.168.100.0/24'],['R2','S3',''],['S3','B1','']],
+steps:[{title:'แผนผัง Lab 4',text:'',notes:[{x:215,y:40,text:'สำนักงานใหญ่ (ต่อจาก Lab 3)'},{x:640,y:40,text:'สาขาใหม่ · วง 192.168.30.0/24'},{x:370,y:142,text:'Gig0/1 = 192.168.100.1'},{x:615,y:142,text:'Gig0/1 = 192.168.100.2'},{x:715,y:262,text:'Gig0/0 = 192.168.30.1'},{x:765,y:378,text:'Gateway 192.168.30.1'}]}]},
+
 dhcp:{title:'DORA และ DHCP Snooping กัน Server ปลอม',w:760,h:360,legend:[[vlanColor.dhcp,'ข้อความ DHCP'],[vlanColor.bad,'ข้อความจาก Server ปลอม']],
 nodes:[{id:'PC',x:95,y:185,label:'PC-A1',sub:'ยังไม่มี IP',w:74},{id:'S1',x:340,y:185,label:'SW1',sub:'DHCP Snooping',w:72},{id:'R1',x:620,y:75,label:'R1',sub:'DHCP Server จริง',w:80},{id:'RG',x:620,y:300,label:'Server ปลอม',sub:'แจก Gateway ผิด',w:80,kind:'rogue'}],
 links:[['PC','S1','Untrusted'],['S1','R1','Trusted','trunk'],['S1','RG','Untrusted','bad']],
