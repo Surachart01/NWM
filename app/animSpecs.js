@@ -71,19 +71,30 @@ steps:[
 {moves:[{from:'A1',to:'S1',label:'ping',v:10}],drops:[{at:'S1',label:'ไม่มี Router ไปต่อไม่ได้',dy:58}],hl:['A1','M1'],title:'ลอง ping ไป PC-M1',text:'PC-M1 อยู่ VLAN 20 และคนละวง IP ต้องส่งผ่าน Default Gateway แต่ยังไม่มี Router ข้อมูลจึงไปไม่ถึง Lab 3 จะแก้ปัญหานี้'}
 ]},
 
-intervlan:{title:'Router-on-a-stick: ข้าม VLAN ด้วยสายเส้นเดียว',w:760,h:360,legend:[[vlanColor[10],V10],[vlanColor[20],V20],['#5b4636','Trunk']],
-nodes:[{id:'R1',x:380,y:75,label:'R1',sub:'Gig0/0.10 = .10.1 · Gig0/0.20 = .20.1',w:170},{id:'S1',x:380,y:225,label:'SW1',sub:'',w:58},{id:'A1',x:100,y:300,label:'PC-A1',sub:'GW 192.168.10.1',v:10},{id:'M1',x:660,y:300,label:'PC-M1',sub:'GW 192.168.20.1',v:20}],
-links:[['S1','R1','Trunk','trunk'],['A1','S1','Fa0/1',10],['S1','M1','Fa0/2',20]],
+intervlan:{title:'Router-on-a-stick: ข้อมูลข้าม VLAN วิ่งผ่านเส้นทางใด',w:760,h:420,legend:[[vlanColor[10],V10],[vlanColor[20],V20],['#5b4636','Trunk (ส่งได้ทุก VLAN)']],
+nodes:[{id:'R1',x:230,y:70,label:'R1 = Default Gateway',sub:'Gig0/0.10 = .10.1 · Gig0/0.20 = .20.1',w:170},{id:'S1',x:230,y:215,label:'SW1',sub:'อาคาร 1',w:58},{id:'S2',x:530,y:215,label:'SW2',sub:'อาคาร 2',w:58},{id:'A1',x:85,y:345,label:'PC-A1',sub:'192.168.10.11',v:10},{id:'M1',x:300,y:345,label:'PC-M1',sub:'192.168.20.11',v:20},{id:'A2',x:460,y:345,label:'PC-A2',sub:'192.168.10.12',v:10},{id:'M2',x:680,y:345,label:'PC-M2',sub:'192.168.20.12',v:20}],
+links:[['S1','R1','Gig0/2 – Gig0/0 Trunk','trunk'],['S1','S2','Gig0/1 Trunk','trunk'],['A1','S1','Fa0/1',10],['S1','M1','Fa0/2',20],['A2','S2','Fa0/1',10],['S2','M2','Fa0/2',20]],
+tables:{
+a1:{title:'PC-A1 คิดก่อนส่ง: นำ IP มา AND กับ Subnet Mask 255.255.255.0',headers:['','IP','Network ที่ได้'],rows:[['ตัวเอง PC-A1','192.168.10.11','192.168.10.0'],['ปลายทาง PC-M1','192.168.20.11','192.168.20.0 → คนละวง ส่งให้ Gateway 192.168.10.1']]},
+a2:{title:'PC-A2 คิดก่อนส่ง: นำ IP มา AND กับ Subnet Mask 255.255.255.0',headers:['','IP','Network ที่ได้'],rows:[['ตัวเอง PC-A2','192.168.10.12','192.168.10.0'],['ปลายทาง PC-M2','192.168.20.12','192.168.20.0 → คนละวง ส่งให้ Gateway 192.168.10.1']]},
+tr:{title:'ผลคำสั่ง tracert 192.168.20.11 บน PC-A1',headers:['Hop','IP ที่ตอบ','คืออะไร'],rows:[['1','192.168.10.1','Gateway ของ VLAN 10 คือ R1 Gig0/0.10'],['2','192.168.20.11','ปลายทาง PC-M1']]}},
 steps:[
-{title:'Router หนึ่งตัว สายหนึ่งเส้น',text:'R1 ต่อกับ SW1 ด้วยสาย Trunk เส้นเดียว บน R1 มีพอร์ตย่อย .10 และ .20 ทำหน้าที่เป็น Default Gateway ของแต่ละ VLAN'},
-{moves:[{from:'A1',to:'S1',label:'ping',v:10}],hl:['A1'],title:'PC-A1 ส่งให้ Gateway',text:'ปลายทาง 192.168.20.11 อยู่คนละวงกับตัวเอง PC-A1 จึงส่งให้ Default Gateway 192.168.10.1'},
-{moves:[{from:'S1',to:'R1',label:'ping',tag:'10',v:10}],hl:['S1'],title:'ขึ้น Trunk พร้อมแท็ก 10',text:'SW1 ส่งข้อมูลขึ้นสาย Trunk พร้อมแท็ก 10 R1 รับที่พอร์ตย่อย Gig0/0.10 เพราะตั้ง encapsulation dot1Q 10 ไว้'},
-{moves:[{from:'R1',to:'S1',label:'ping',tag:'20',v:20}],hl:['R1'],title:'R1 ส่งต่อไป VLAN 20',text:'R1 ดูตาราง Routing พบว่าวง 192.168.20.0 ต่อตรงอยู่ที่ Gig0/0.20 จึงส่งกลับลงสายเส้นเดิม แต่เปลี่ยนเป็นแท็ก 20'},
-{moves:[{from:'S1',to:'M1',label:'ping',v:20}],hl:['M1'],title:'ถึง PC-M1',text:'SW1 อ่านแท็ก 20 ถอดแท็กออก แล้วส่งให้พอร์ต VLAN 20'},
-{moves:[{from:'M1',to:'S1',label:'ตอบกลับ',v:20}],hl:['M1'],title:'PC-M1 ตอบกลับผ่าน Gateway ของตน',text:'ขากลับ PC-M1 ส่งให้ Gateway 192.168.20.1'},
-{moves:[{from:'S1',to:'R1',label:'ตอบกลับ',tag:'20',v:20}],hl:['S1'],title:'ขึ้น Trunk ด้วยแท็ก 20',text:'R1 รับที่พอร์ตย่อย Gig0/0.20'},
-{moves:[{from:'R1',to:'S1',label:'ตอบกลับ',tag:'10',v:10}],hl:['R1'],title:'R1 ส่งต่อไป VLAN 10',text:'R1 ส่งออก Gig0/0.10 ด้วยแท็ก 10'},
-{moves:[{from:'S1',to:'A1',label:'ตอบกลับ',v:10}],hl:['A1','M1'],title:'สำเร็จ',text:'ข้อมูลวิ่งขึ้นและลงสายเส้นเดียวกันกับ Router จึงเรียกว่า Router-on-a-stick ถ้าลืม no shutdown หรือ Gateway ที่ PC ข้อมูลจะหยุดตั้งแต่ขั้นแรก'}
+{title:'ผังเดียวกับไฟล์ Lab 3',text:'นำผัง Lab 2 มาเพิ่ม R1 ต่อที่ SW1 พอร์ต Gig0/2 สายระหว่าง SW1 กับ R1 และสายระหว่าง SW1 กับ SW2 เป็น Trunk ส่วน R1 มีพอร์ตย่อย .10 และ .20 เป็น Default Gateway ของแต่ละ VLAN'},
+{at:'A1',atLabel:'คิดก่อนส่ง',atV:10,table:{name:'a1',hl:1},hl:['A1'],title:'กรณีที่ 1: PC-A1 ping PC-M1',text:'ก่อนส่ง PC-A1 ตรวจว่าปลายทางอยู่วงเดียวกันหรือไม่ ผลคือคนละวง จึงไม่ส่งตรง แต่ส่งให้ Default Gateway 192.168.10.1'},
+{moves:[{from:'A1',to:'S1',label:'ping .20.11',v:10}],hl:['A1','S1'],title:'ช่วงที่ 1: PC-A1 ถึง SW1',text:'ข้อมูลเข้าพอร์ต Fa0/1 ของ SW1 ซึ่งเป็น Access Port ของ VLAN 10 ยังไม่มีแท็ก'},
+{moves:[{from:'S1',to:'R1',label:'ping .20.11',tag:'10',v:10}],hl:['S1','R1'],title:'ช่วงที่ 2: SW1 ส่งขึ้น Trunk ไป R1',text:'SW1 ติดแท็ก 10 แล้วส่งขึ้นสาย Trunk R1 รับที่พอร์ตย่อย Gig0/0.10 เพราะตั้ง encapsulation dot1Q 10 ไว้'},
+{at:'R1',atLabel:'ดูตาราง Routing',atV:20,hl:['R1'],title:'R1 ตัดสินใจ',text:'R1 ดูตาราง Routing พบบรรทัด C 192.168.20.0/24 ต่อตรงที่ Gig0/0.20 จึงส่งออกทางพอร์ตย่อยนั้น ขั้นนี้คือ Inter-VLAN Routing'},
+{moves:[{from:'R1',to:'S1',label:'ping .20.11',tag:'20',v:20}],hl:['R1','S1'],title:'ช่วงที่ 3: R1 ส่งกลับลงสายเส้นเดิม',text:'ข้อมูลลงมาทางสายเส้นเดิม แต่เปลี่ยนเป็นแท็ก 20 สีของข้อมูลเปลี่ยนจากเขียวเป็นส้ม แปลว่าย้ายจาก VLAN 10 ไป VLAN 20 แล้ว'},
+{moves:[{from:'S1',to:'M1',label:'ping .20.11',v:20}],hl:['A1','M1'],title:'ช่วงที่ 4: ถึง PC-M1',text:'SW1 อ่านแท็ก 20 ถอดแท็กออก แล้วส่งออกพอร์ต Fa0/2 ของ VLAN 20 ขากลับ PC-M1 จะส่งให้ Gateway 192.168.20.1 แล้ววิ่งย้อนทางเดิม'},
+{table:{name:'tr',hl:0},hl:['R1','M1'],notes:[{x:585,y:80,text:'tracert เห็น 2 Hop'},{x:585,y:104,text:'Hop 1 = R1 · Hop 2 = PC-M1'}],title:'ทำไม tracert จึงเห็น 2 Hop',text:'Hop คือ Router ที่ข้อมูลผ่าน Hop แรกคือ R1 ซึ่งตอบด้วย IP Gateway 192.168.10.1 Hop ที่สองคือปลายทาง Switch ไม่นับเป็น Hop เพราะทำงานที่ Layer 2'},
+{at:'A2',atLabel:'คิดก่อนส่ง',atV:10,table:{name:'a2',hl:1},hl:['A2','M2'],title:'กรณีที่ 2: PC-A2 ping PC-M2',text:'สองเครื่องนี้ต่อกับ SW2 ตัวเดียวกัน แต่อยู่คนละ VLAN ลองทายก่อนว่าข้อมูลจะวิ่งตรงผ่าน SW2 หรือไม่'},
+{moves:[{from:'A2',to:'S2',label:'ping .20.12',v:10}],hl:['A2','S2'],title:'ช่วงที่ 1: PC-A2 ถึง SW2',text:'PC-A2 ส่งให้ Gateway 192.168.10.1 ซึ่งอยู่บน R1 ไม่ได้อยู่บน SW2'},
+{moves:[{from:'S2',to:'S1',label:'ping .20.12',tag:'10',v:10}],hl:['S2','S1'],title:'ช่วงที่ 2: ข้าม Trunk ไป SW1',text:'SW2 ไม่มีทางส่งข้าม VLAN เอง จึงส่งขึ้น Trunk ไป SW1 พร้อมแท็ก 10'},
+{moves:[{from:'S1',to:'R1',label:'ping .20.12',tag:'10',v:10}],hl:['S1','R1'],title:'ช่วงที่ 3: SW1 ส่งต่อไป R1',text:'R1 รับที่ Gig0/0.10'},
+{moves:[{from:'R1',to:'S1',label:'ping .20.12',tag:'20',v:20}],hl:['R1'],title:'ช่วงที่ 4: R1 เปลี่ยนเป็น VLAN 20',text:'R1 ส่งออก Gig0/0.20 ด้วยแท็ก 20'},
+{moves:[{from:'S1',to:'S2',label:'ping .20.12',tag:'20',v:20}],hl:['S1','S2'],title:'ช่วงที่ 5: ข้าม Trunk กลับไป SW2',text:'SW1 ส่งข้อมูลแท็ก 20 กลับไปทาง Trunk ที่ต่อกับ SW2'},
+{moves:[{from:'S2',to:'M2',label:'ping .20.12',v:20}],hl:['A2','M2'],title:'ช่วงที่ 6: ถึง PC-M2',text:'สองเครื่องอยู่ Switch ตัวเดียวกัน แต่ข้อมูลต้องวิ่งไปถึง R1 แล้วกลับมา 6 ช่วง เพราะการข้าม VLAN ต้องผ่าน Router เสมอ'},
+{moves:[{from:'A1',to:'S1',label:'ping .20.11',v:10}],drops:[{at:'S1',label:'ไปต่อไม่ได้',dx:-150,dy:-10}],notes:[{x:585,y:80,text:'สาเหตุที่พบบ่อย'},{x:585,y:104,text:'ลืม Gateway ที่ PC · ลืม no shutdown ที่ R1'},{x:585,y:128,text:'พอร์ต SW1 ที่ต่อ R1 ไม่ใช่ Trunk'}],hl:['A1'],title:'ถ้า ping ข้าม VLAN ไม่ได้',text:'ให้ตรวจตามเส้นทางข้อมูล เริ่มจาก ping Gateway ของตัวเองก่อน ถ้าไม่ได้ ปัญหาอยู่ระหว่าง PC กับ R1 ถ้า ping Gateway ได้ แต่ ping เครื่องปลายทางไม่ได้ ให้ตรวจ Gateway ของเครื่องปลายทาง'}
 ]},
 
 routing:{title:'Router ค้นตาราง Routing ก่อนส่งทุกครั้ง',w:760,h:250,
