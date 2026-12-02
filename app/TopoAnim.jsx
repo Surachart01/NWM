@@ -47,7 +47,7 @@ export default function TopoAnim({spec}){
           <text x={20} y={5} className="topo-drop-label">{d.label}</text></g>})}
       </svg>
     </div>
-    {!S.static&&<><div className="ip-explanation" aria-live="polite"><strong>{String(step+1).padStart(2,'0')} · {cur.title}</strong><p><Explain>{cur.text}</Explain></p></div>
+    {!S.static&&<><div className="ip-explanation" aria-live="polite"><strong>{String(step+1).padStart(2,'0')} · <Explain>{cur.title}</Explain></strong><p><Explain>{cur.text}</Explain></p></div>
     {table&&<div className="topo-table"><span>{table.title}</span><div className="table-wrap"><table><thead><tr>{table.headers.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{table.rows.map((r,i)=><tr key={i} className={cur.table.hl===i?'topo-row-hl':''}>{r.map((c,j)=><td key={j}>{c}</td>)}</tr>)}</tbody></table></div></div>}
     <div className="ip-controls">
       <button className="primary-button" onClick={()=>{if(step===max)setStep(0);setPlaying(!playing)}}>{playing?<Pause size={17}/>:<Play size={17}/>} {playing?'หยุดชั่วคราว':'เล่นอนิเมชัน'}</button>
