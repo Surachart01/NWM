@@ -126,3 +126,4 @@
 .topo-block text{font-size:12px;font-weight:700;fill:#3d2604;text-anchor:middle}
 .topo-note{font-size:13px;font-weight:700;fill:#3d5a80;text-anchor:middle;paint-order:stroke;stroke:#fffdf8;stroke-width:4px}
 .topo-note.bad{fill:#b3261e}
+.topo-cables{align-items:center}.topo-cables strong{font-size:13px}.topo-cables span{background:#fff7d6;color:#3b2f12;border:1px solid #e0cf9a;border-radius:6px;padding:3px 9px}

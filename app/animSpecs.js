@@ -141,9 +141,19 @@ steps:[
 {down:[1],moves:[{from:'R2',to:'B1',label:'ping'}],hl:['A1','B1'],table:{name:'o2',hl:0},title:'สรุป',text:'Static Route ง่ายและควบคุมได้ชัดเจน แต่เมื่อเส้นทางเปลี่ยนต้องแก้เอง เหมาะกับเครือข่ายเล็กหรือสาขาที่มีทางออกทางเดียว Dynamic Routing ปรับตัวเองอัตโนมัติ เหมาะกับเครือข่ายใหญ่ที่มีหลายเส้นทาง'}
 ]},
 
-lab4Topo:{static:true,title:'แผนผัง Lab 4: สำนักงานใหญ่และสาขา',w:860,h:400,legend:[[vlanColor[10],'VLAN 10 · 192.168.10.0/24'],[vlanColor[20],'VLAN 20 · 192.168.20.0/24'],['#5b4636','Trunk'],['#9aa89f','สายระหว่าง Router และวงสาขา']],
+lab2Topo:{static:true,cables:['PC – Switch: Copper Straight-Through','Switch – Switch: Copper Cross-Over'],title:'แผนผัง Lab 2: สองอาคาร สองแผนก',w:760,h:370,legend:[[vlanColor[10],'VLAN 10 · บัญชี · 192.168.10.0/24'],[vlanColor[20],'VLAN 20 · การตลาด · 192.168.20.0/24'],['#5b4636','Trunk']],
+nodes:[{id:'A1',x:90,y:110,label:'PC-A1',sub:'192.168.10.11',v:10},{id:'M1',x:90,y:300,label:'PC-M1',sub:'192.168.20.11',v:20},{id:'S1',x:290,y:205,label:'SW1',sub:'Switch 2960',w:58},{id:'S2',x:470,y:205,label:'SW2',sub:'Switch 2960',w:58},{id:'A2',x:670,y:110,label:'PC-A2',sub:'192.168.10.12',v:10},{id:'M2',x:670,y:300,label:'PC-M2',sub:'192.168.20.12',v:20}],
+links:[['A1','S1','Fa0/1',10],['M1','S1','Fa0/2',20],['S1','S2','Gig0/1 – Gig0/1 · Trunk · Cross-Over','trunk'],['S2','A2','Fa0/1',10],['S2','M2','Fa0/2',20]],
+steps:[{title:'แผนผัง Lab 2',text:'',notes:[{x:190,y:40,text:'อาคาร 1'},{x:570,y:40,text:'อาคาร 2'}]}]},
+
+lab3Topo:{static:true,cables:['PC – Switch: Copper Straight-Through','Switch – Switch: Copper Cross-Over','Switch – Router: Copper Straight-Through'],title:'แผนผัง Lab 3: เพิ่ม R1 ต่อที่ SW1',w:760,h:420,legend:[[vlanColor[10],'VLAN 10 · Gateway 192.168.10.1'],[vlanColor[20],'VLAN 20 · Gateway 192.168.20.1'],['#5b4636','Trunk']],
+nodes:[{id:'R1',x:230,y:75,label:'R1 (ใหม่) · Router 2911',sub:'Gig0/0.10 = 192.168.10.1 · Gig0/0.20 = 192.168.20.1',w:205},{id:'S1',x:230,y:220,label:'SW1',sub:'อาคาร 1',w:58},{id:'S2',x:530,y:220,label:'SW2',sub:'อาคาร 2',w:58},{id:'A1',x:85,y:350,label:'PC-A1',sub:'192.168.10.11',v:10},{id:'M1',x:300,y:350,label:'PC-M1',sub:'192.168.20.11',v:20},{id:'A2',x:460,y:350,label:'PC-A2',sub:'192.168.10.12',v:10},{id:'M2',x:680,y:350,label:'PC-M2',sub:'192.168.20.12',v:20}],
+links:[['S1','R1','SW1 Gig0/2 – R1 Gig0/0 · Straight-Through','trunk'],['S1','S2','Gig0/1 Trunk · Cross-Over','trunk'],['A1','S1','Fa0/1',10],['S1','M1','Fa0/2',20],['A2','S2','Fa0/1',10],['S2','M2','Fa0/2',20]],
+steps:[{title:'แผนผัง Lab 3',text:'',notes:[{x:590,y:66,text:'สิ่งที่เพิ่มจาก Lab 2'},{x:590,y:90,text:'R1 และสาย Straight-Through'},{x:590,y:114,text:'จาก SW1 Gig0/2 ไป R1 Gig0/0'}]}]},
+
+lab4Topo:{static:true,cables:['PC – Switch: Copper Straight-Through','Switch – Router: Copper Straight-Through','Router – Router (R1 กับ R2): Copper Cross-Over'],title:'แผนผัง Lab 4: สำนักงานใหญ่และสาขา',w:860,h:400,legend:[[vlanColor[10],'VLAN 10 · 192.168.10.0/24'],[vlanColor[20],'VLAN 20 · 192.168.20.0/24'],['#5b4636','Trunk'],['#9aa89f','สายทั่วไป (ไม่ใช่ Trunk)']],
 nodes:[{id:'A1',x:75,y:100,label:'PC-A1',sub:'192.168.10.11',v:10},{id:'M1',x:75,y:280,label:'PC-M1',sub:'192.168.20.11',v:20},{id:'S1',x:215,y:190,label:'SW1',sub:'จาก Lab 3',w:46},{id:'R1',x:370,y:190,label:'R1',sub:'สำนักงานใหญ่',w:66},{id:'R2',x:615,y:190,label:'R2 (ใหม่)',sub:'สาขา',w:66},{id:'S3',x:615,y:320,label:'SW3 (ใหม่)',sub:'',w:58},{id:'B1',x:765,y:320,label:'PC-B1 (ใหม่)',sub:'192.168.30.11',w:66}],
-links:[['A1','S1','',10],['M1','S1','',20],['S1','R1','Trunk','trunk'],['R1','R2','วง 192.168.100.0/24'],['R2','S3',''],['S3','B1','']],
+links:[['A1','S1','',10],['M1','S1','',20],['S1','R1','Trunk','trunk'],['R1','R2','วง 192.168.100.0/24 · Cross-Over'],['R2','S3',''],['S3','B1','']],
 steps:[{title:'แผนผัง Lab 4',text:'',notes:[{x:215,y:40,text:'สำนักงานใหญ่ (ต่อจาก Lab 3)'},{x:640,y:40,text:'สาขาใหม่ · วง 192.168.30.0/24'},{x:370,y:142,text:'Gig0/1 = 192.168.100.1'},{x:615,y:142,text:'Gig0/1 = 192.168.100.2'},{x:715,y:262,text:'Gig0/0 = 192.168.30.1'},{x:765,y:378,text:'Gateway 192.168.30.1'}]}]},
 
 dhcp:{title:'DORA และ DHCP Snooping กัน Server ปลอม',w:760,h:360,legend:[[vlanColor.dhcp,'ข้อความ DHCP'],[vlanColor.bad,'ข้อความจาก Server ปลอม']],

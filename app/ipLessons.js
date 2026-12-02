@@ -229,7 +229,7 @@ h('สรุปก่อนเข้า Lab 2'),t(['คำ','จำสั้น 
 ]},
 {id:'packet-vlan',anim:'vlan',title:'Lab 2 แบ่งแผนกด้วย VLAN และ Trunk',subtitle:'Switch 2 ตัว · แผนกบัญชีและการตลาด',phase:'Lab 2',demo:'cliVlan',goal:'สร้าง VLAN กำหนด Access Port และ Trunk Port แล้วทดสอบว่าเครื่อง VLAN เดียวกันข้าม Switch คุยกันได้',blocks:[
 h('สถานการณ์'),p('NVC Company มี 2 อาคาร แต่ละอาคารมีทั้งแผนกบัญชีและการตลาด บริษัทต้องการแยกข้อมูลของสองแผนกออกจากกัน แม้จะใช้ Switch ตัวเดียวกัน วิธีที่ใช้ในองค์กรจริงคือ VLAN'),
-n('ถ้ายังไม่แน่ใจเรื่อง VLAN, Access Port, Trunk Port หรือแท็ก 802.1Q ให้กลับไปอ่านบท รู้จัก VLAN ก่อนลงมือ ก่อนเริ่ม Lab นี้'),h('แผนผังและแผน IP'),f('อาคาร 1                         อาคาร 2\nPC-A1 ─Fa0/1┐                  ┌Fa0/1─ PC-A2\n            SW1 ─Gig0/1──Gig0/1─ SW2\nPC-M1 ─Fa0/2┘    (Trunk)       └Fa0/2─ PC-M2'),
+n('ถ้ายังไม่แน่ใจเรื่อง VLAN, Access Port, Trunk Port หรือแท็ก 802.1Q ให้กลับไปอ่านบท รู้จัก VLAN ก่อนลงมือ ก่อนเริ่ม Lab นี้'),h('แผนผังและแผน IP'),a('lab2Topo'),
 t(['เครื่อง','ต่อกับ','VLAN','IP Address','Default Gateway'],[['PC-A1','SW1 Fa0/1','10 ACCOUNTING','192.168.10.11/24','192.168.10.1'],['PC-M1','SW1 Fa0/2','20 MARKETING','192.168.20.11/24','192.168.20.1'],['PC-A2','SW2 Fa0/1','10 ACCOUNTING','192.168.10.12/24','192.168.10.1'],['PC-M2','SW2 Fa0/2','20 MARKETING','192.168.20.12/24','192.168.20.1']]),
 p('แต่ละ VLAN ใช้วง IP ของตัวเอง ใส่ Default Gateway ไว้เลยเพื่อใช้ใน Lab 3'),
 h('ขั้นที่ 1 วางอุปกรณ์และต่อสาย'),p('วาง Switch 2960 จำนวน 2 ตัว ตั้งชื่อ SW1 และ SW2 วาง PC 4 เครื่อง ใช้สายรูปสายฟ้าต่อตามแผนผัง สำหรับสายระหว่าง Switch ให้เลือกสาย Copper Cross-Over แล้วเลือกพอร์ต GigabitEthernet0/1 ทั้งสองฝั่ง จากนั้นตั้ง IP ให้ PC ทุกเครื่อง'),
@@ -257,7 +257,7 @@ h('สรุปก่อนเข้า Lab 3'),t(['คำ','จำสั้น 
 
 h('สถานการณ์'),p('แผนกบัญชีต้องส่งรายงานให้แผนกการตลาด แต่ใน Lab 2 เครื่องต่าง VLAN คุยกันไม่ได้ เราจะเพิ่ม Router หนึ่งตัวทำหน้าที่ส่งต่อข้อมูลระหว่าง VLAN และใช้ภายหลังเป็นทางออกอินเทอร์เน็ต'),
 h('Router-on-a-stick คืออะไร'),p('ใช้สายเพียงเส้นเดียวต่อจาก Switch ไป Router โดยสายเส้นนั้นเป็น Trunk บน Router แบ่งพอร์ตจริงออกเป็นพอร์ตย่อย (Sub-interface) หนึ่งพอร์ตย่อยต่อหนึ่ง VLAN และแต่ละพอร์ตย่อยมี IP เป็น Default Gateway ของ VLAN นั้น'),
-f('PC-A1 (VLAN 10) → SW1 → Trunk → R1 Gig0/0.10 (192.168.10.1)\n                                   R1 ส่งต่อ\nPC-M1 (VLAN 20) ← SW1 ← Trunk ← R1 Gig0/0.20 (192.168.20.1)'),
+h('แผนผัง'),a('lab3Topo'),
 h('ขั้นที่ 1 เพิ่ม Router'),p('เปิดไฟล์ Lab 2 วาง Router รุ่น 2911 ตั้งชื่อ R1 ต่อสายจาก SW1 พอร์ต GigabitEthernet0/2 ไปยัง R1 พอร์ต GigabitEthernet0/0'),
 h('ขั้นที่ 2 ตั้งพอร์ตที่ต่อ Router เป็น Trunk บน SW1'),f('SW1# configure terminal\nSW1(config)# interface gigabitEthernet0/2\nSW1(config-if)# switchport mode trunk\nSW1(config-if)# end'),
 h('ขั้นที่ 3 ตั้งค่า R1'),f('no                      ← ตอบคำถาม initial configuration dialog\nenable\nconfigure terminal\nhostname R1\ninterface gigabitEthernet0/0\n no shutdown\ninterface gigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 192.168.10.1 255.255.255.0\ninterface gigabitEthernet0/0.20\n encapsulation dot1Q 20\n ip address 192.168.20.1 255.255.255.0\nend\nwrite memory'),

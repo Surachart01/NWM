@@ -26,6 +26,7 @@ export default function TopoAnim({spec}){
   return <section className="ip-demo topo-anim" aria-label={S.title}>
     <div className="ip-demo-heading"><Film size={19}/><h2>{S.title}</h2>{!S.static&&<span>ภาพเคลื่อนไหว · กดเล่นหรือกดถัดไปทีละขั้น</span>}</div>
     {S.legend&&<div className="topo-legend">{S.legend.map(([c,t])=><span key={t}><i style={{background:c}}/>{t}</span>)}</div>}
+    {S.cables&&<div className="topo-legend topo-cables"><strong>ชนิดสายที่ใช้</strong>{S.cables.map(c=><span key={c}>{c}</span>)}</div>}
     <p className="topo-scroll-hint">เลื่อนภาพไปด้านข้างเพื่อดูให้ครบ</p><div className="topo-frame" tabIndex={0} aria-label="ภาพจำลอง เลื่อนแนวนอนได้บนจอเล็ก">
       <svg viewBox={`0 0 ${S.w} ${S.h}`} className="topo-svg" role="img" aria-label={cur.title}>
         {S.links.map(([a,b,label,kind0],i)=>{const kind=cur.lv?.[i]??kind0,e=ends(i),down=(cur.down||[]).includes(i),col=down?vlanColor.bad:kind==='trunk'?'#5b4636':kind==='bad'?vlanColor.bad:(vlanColor[kind]||'#9aa89f');
