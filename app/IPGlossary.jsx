@@ -54,6 +54,7 @@ const terms={
 'Next hop':'Router ตัวถัดไปที่จะส่งข้อมูลต่อให้ ระบุด้วย IP ของ Router ตัวนั้น',
 'tracert':'คำสั่งบน Windows และ PC ใน Packet Tracer ที่แสดงเส้นทางไปยังปลายทางทีละ Hop แต่ละบรรทัดคือ Router ที่ข้อมูลผ่าน บรรทัดสุดท้ายคือปลายทาง บนอุปกรณ์ Cisco ใช้คำสั่ง traceroute',
 'traceroute':'คำสั่งบนอุปกรณ์ Cisco และ Linux ที่แสดงเส้นทางไปยังปลายทางทีละ Hop ทำงานเหมือน tracert บน Windows',
+'Switch Layer 3':'Switch ที่ทำงานบางส่วนของ Router ได้ด้วย คือส่งข้อมูลข้ามวง เป็น Gateway ของ VLAN และแจก IP ด้วย DHCP ได้ ใน Packet Tracer เช่นรุ่น 3560',
 'PC':'Personal Computer: เครื่องคอมพิวเตอร์ส่วนบุคคล',
 'Server':'เครื่องแม่ข่าย: อุปกรณ์ให้บริการแก่เครื่องอื่นในเครือข่าย',
 'Printer':'เครื่องพิมพ์',

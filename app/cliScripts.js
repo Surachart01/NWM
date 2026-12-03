@@ -69,21 +69,15 @@ cliRouting:{title:'เพิ่มเส้นทางให้สำนัก�
 {p:'R2(config)#',c:'ip route 0.0.0.0 0.0.0.0 192.168.100.1',m:G,n:'ฝั่ง R2 ใช้ Default Route คือ ถ้าไม่รู้ว่าจะไปที่ไหน ให้ส่งไปหา R1 สาขาเล็ก ๆ ที่มีทางออกทางเดียวนิยมใช้แบบนี้'},
 {p:'R2(config)#',c:'do show ip route',o:'Gateway of last resort is 192.168.100.1 to network 0.0.0.0\n...\nS*   0.0.0.0/0 [1/0] via 192.168.100.1',m:G,n:'do ใช้สั่งคำสั่ง show ได้โดยไม่ต้องออกจากโหมดแก้ไขค่า รหัส S* คือ Default Route'}
 ]},
-cliDhcp:{title:'ตั้ง R1 เป็น DHCP Server',device:'R1 · แท็บ CLI',steps:[
-{p:'R1#',c:'configure terminal',m:G,n:'เข้าโหมดแก้ไขค่า'},
-{p:'R1(config)#',c:'ip dhcp excluded-address 192.168.10.1 192.168.10.10',m:G,n:'กัน IP .1 ถึง .10 ไว้ไม่ให้แจก เพื่อใช้กับ Gateway, Server และ Printer'},
-{p:'R1(config)#',c:'ip dhcp excluded-address 192.168.20.1 192.168.20.10',m:G,n:'กันช่วงเดียวกันของ VLAN 20'},
-{p:'R1(config)#',c:'ip dhcp pool ACCOUNTING',m:'DHCP Configuration  ( (dhcp-config)# )',n:'สร้างกลุ่ม IP ที่จะแจก (Pool) ให้แผนกบัญชี'},
-{p:'R1(dhcp-config)#',c:'network 192.168.10.0 255.255.255.0',m:'DHCP Configuration  ( (dhcp-config)# )',n:'วงที่จะแจก IP'},
-{p:'R1(dhcp-config)#',c:'default-router 192.168.10.1',m:'DHCP Configuration  ( (dhcp-config)# )',n:'Default Gateway ที่จะบอกให้เครื่องลูกข่าย'},
-{p:'R1(dhcp-config)#',c:'dns-server 8.8.8.8',m:'DHCP Configuration  ( (dhcp-config)# )',n:'DNS Server ที่จะบอกให้เครื่องลูกข่าย'},
-{p:'R1(dhcp-config)#',c:'exit',m:G,n:'กลับสู่โหมดแก้ไขค่า'},
-{p:'R1(config)#',c:'ip dhcp pool MARKETING',m:'DHCP Configuration  ( (dhcp-config)# )',n:'สร้าง Pool ของแผนกการตลาด'},
-{p:'R1(dhcp-config)#',c:'network 192.168.20.0 255.255.255.0',m:'DHCP Configuration  ( (dhcp-config)# )',n:'วงของ VLAN 20'},
-{p:'R1(dhcp-config)#',c:'default-router 192.168.20.1',m:'DHCP Configuration  ( (dhcp-config)# )',n:'Gateway ของ VLAN 20'},
-{p:'R1(dhcp-config)#',c:'dns-server 8.8.8.8',m:'DHCP Configuration  ( (dhcp-config)# )',n:'DNS Server'},
-{p:'R1(dhcp-config)#',c:'end',m:P,n:'กลับสู่โหมด #'},
-{p:'R1#',c:'show ip dhcp binding',o:'IP address       Client-ID/              Lease expiration        Type\n                 Hardware address\n192.168.10.11    0001.6343.A1B2           --                     Automatic\n192.168.20.11    0002.17C4.9D10           --                     Automatic',m:P,n:'หลังเครื่องลูกข่ายขอ IP แล้ว คำสั่งนี้แสดงว่าแจก IP ใดให้ MAC ใด ค่า MAC ในเครื่องจริงจะต่างจากตัวอย่าง'}
+cliDhcp:{title:'ตั้ง MLS1 เป็น DHCP Server',device:'MLS1 · แท็บ CLI',steps:[
+{p:'MLS1#',c:'configure terminal',m:G,n:'เข้าโหมดแก้ไขค่า'},
+{p:'MLS1(config)#',c:'ip dhcp excluded-address 192.168.10.1 192.168.10.10',m:G,n:'กัน IP .1 ถึง .10 ไว้ไม่ให้แจก เพื่อใช้กับ Gateway, Server และ Printer'},
+{p:'MLS1(config)#',c:'ip dhcp pool ACCOUNTING',m:'DHCP Configuration  ( (dhcp-config)# )',n:'สร้างชุดเลข IP ที่จะแจก (Pool) ให้แผนกบัญชี'},
+{p:'MLS1(dhcp-config)#',c:'network 192.168.10.0 255.255.255.0',m:'DHCP Configuration  ( (dhcp-config)# )',n:'วงที่จะแจก IP'},
+{p:'MLS1(dhcp-config)#',c:'default-router 192.168.10.1',m:'DHCP Configuration  ( (dhcp-config)# )',n:'Default Gateway ที่บอกให้ PC คือ IP ของ interface vlan 10 บน MLS1 เอง ไม่ใช่ IP ของ R1'},
+{p:'MLS1(dhcp-config)#',c:'dns-server 203.0.113.10',m:'DHCP Configuration  ( (dhcp-config)# )',n:'DNS Server ที่บอกให้ PC ใช้ถามชื่อเว็บไซต์'},
+{p:'MLS1(dhcp-config)#',c:'end',m:P,n:'กลับสู่โหมด #'},
+{p:'MLS1#',c:'show ip dhcp binding',o:'IP address       Client-ID/              Lease expiration        Type\n                 Hardware address\n192.168.10.11    0001.6343.A1B2           --                     Automatic\n192.168.10.12    0002.17C4.9D10           --                     Automatic',m:P,n:'หลัง PC ทั้งสองเครื่องขอ IP แล้ว คำสั่งนี้แสดงว่าแจกเลขใดให้เครื่องใด (ดูจาก MAC Address)'}
 ]},
 cliStp:{title:'ตั้ง Rapid PVST+, Root Bridge, PortFast และ BPDU Guard บน SW1',device:'SW1 · แท็บ CLI',steps:[
 {p:'SW1#',c:'configure terminal',m:G,n:'เข้าโหมดแก้ไขค่า'},

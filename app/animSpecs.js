@@ -2,6 +2,12 @@
 export const vlanColor={0:'#3d5a80',10:'#2f7f73',20:'#c0672a',bad:'#b3261e',dhcp:'#3d5a80',console:'#6a4c93',po:'#7b4fa8'};
 const V10='VLAN 10 · บัญชี',V20='VLAN 20 · การตลาด';
 
+const L5N=[{id:'A1',x:150,y:330,label:'PC-A1',sub:'รับ IP อัตโนมัติ',v:10},{id:'A2',x:330,y:330,label:'PC-A2',sub:'รับ IP อัตโนมัติ',v:10},{id:'MLS',x:240,y:180,label:'MLS1 · Switch 3560',sub:'แจก IP · Gateway .10.1',w:105},{id:'R1',x:520,y:180,label:'R1 · Router 2911',sub:'ทางออกอินเทอร์เน็ต',w:88},{id:'SRV',x:760,y:180,label:'WEB-SERVER',sub:'203.0.113.10',w:75}],
+L5L=[['A1','MLS','Fa0/1',10],['MLS','A2','Fa0/2',10],['MLS','R1','วง 10.0.0.0/30'],['R1','SRV','วง 203.0.113.0/24']],
+L5T=[{x:240,y:52,text:'ภายในบริษัท'},{x:760,y:52,text:'อินเทอร์เน็ต (จำลอง)'},{x:385,y:128,text:'MLS1 Gig0/1 = 10.0.0.2'},{x:385,y:150,text:'R1 Gig0/0 = 10.0.0.1'},{x:650,y:128,text:'R1 Gig0/1'},{x:650,y:150,text:'= 203.0.113.1'},{x:240,y:395,text:'interface vlan 10 = 192.168.10.1 (Gateway ของ PC)'}];
+
+const SNN=[{id:'PC',x:120,y:200,label:'PC-A1',sub:'ยังไม่มี IP',w:70},{id:'SW',x:400,y:200,label:'Switch',sub:'',w:80},{id:'OK',x:700,y:85,label:'DHCP Server จริง',sub:'แจก Gateway 192.168.10.1',w:110},{id:'BAD',x:700,y:315,label:'Router บ้าน (ตัวปลอม)',sub:'แจก Gateway 192.168.10.254',w:115,kind:'rogue'}];
+
 export const animSpecs={
 access:{title:'เข้าไปตั้งค่า Switch ได้อย่างไร',w:760,h:380,legend:[[vlanColor.console,'สาย Console (ต่อตรงที่ตัวเครื่อง)'],['#9aa89f','สาย LAN (ผ่านเครือข่าย)']],
 nodes:[{id:'LT',x:110,y:90,label:'Laptop ช่าง',sub:'โปรแกรม PuTTY',w:72},{id:'SW',x:380,y:200,label:'SW1',sub:'ยังไม่มีชื่อและ IP',w:80},{id:'AD',x:650,y:90,label:'PC ผู้ดูแล',sub:'โต๊ะทำงาน',w:70},{id:'X',x:650,y:310,label:'เครื่องอื่น',sub:'ผู้ไม่ได้รับอนุญาต',w:76}],
@@ -173,10 +179,31 @@ nodes:[{id:'P0',x:100,y:130,label:'PC0',sub:'192.168.1.10'},{id:'S',x:320,y:130,
 links:[['P0','S','Switch Fa0/1'],['S','P1','Switch Fa0/2']],
 steps:[{title:'แผนผัง Lab 1',text:'',notes:[{x:320,y:45,text:'Subnet Mask 255.255.255.0 ทั้งสองเครื่อง'}]}]},
 
-lab5Topo:{static:true,title:'แผนผัง Lab 5: DHCP Server บน R1 และพอร์ต Trusted',w:760,h:420,cables:['PC – Switch: Copper Straight-Through','Server – Switch: Copper Straight-Through','Switch – Switch: Copper Cross-Over','Switch – Router: Copper Straight-Through'],legend:[[vlanColor[10],'VLAN 10 · Pool ACCOUNTING'],[vlanColor[20],'VLAN 20 · Pool MARKETING'],['#5b4636','Trunk · ตั้งเป็น Trusted'],[vlanColor.bad,'Server ปลอม (ใช้ทดสอบในขั้นที่ 4)']],
-nodes:[{id:'R1',x:300,y:75,label:'R1 = DHCP Server จริง',sub:'แจก IP ทั้ง VLAN 10 และ VLAN 20',w:150},{id:'X',x:75,y:220,label:'Server ปลอม',sub:'192.168.10.200',w:62,kind:'rogue'},{id:'S1',x:300,y:220,label:'SW1',sub:'อาคาร 1',w:58},{id:'S2',x:580,y:220,label:'SW2',sub:'อาคาร 2',w:58},{id:'A1',x:150,y:350,label:'PC-A1',sub:'รับ IP อัตโนมัติ',v:10},{id:'M1',x:360,y:350,label:'PC-M1',sub:'รับ IP อัตโนมัติ',v:20},{id:'A2',x:520,y:350,label:'PC-A2',sub:'รับ IP อัตโนมัติ',v:10},{id:'M2',x:690,y:350,label:'PC-M2',sub:'รับ IP อัตโนมัติ',v:20}],
-links:[['S1','R1','Gig0/2 · Trusted','trunk'],['S1','S2','Gig0/1 · Trusted ทั้งสองฝั่ง','trunk'],['X','S1','Fa0/3','bad'],['A1','S1','',10],['S1','M1','',20],['A2','S2','',10],['S2','M2','',20]],
-steps:[{title:'แผนผัง Lab 5',text:'',notes:[{x:600,y:62,text:'พอร์ตที่ต่อ PC และ Server ปลอม'},{x:600,y:86,text:'เป็น Untrusted (ค่าเริ่มต้น)'},{x:600,y:110,text:'คำตอบ DHCP จากพอร์ตเหล่านี้ถูกทิ้ง',bad:true}]}]},
+lab5Topo:{static:true,title:'แผนผัง Lab 5: Router รับอินเทอร์เน็ต และ Switch Layer 3 แจก IP',w:860,h:420,cables:['PC – Switch Layer 3: Copper Straight-Through','Switch Layer 3 – Router: Copper Straight-Through','Router – Server: Copper Cross-Over'],legend:[[vlanColor[10],'VLAN 10 · บัญชี · 192.168.10.0/24'],['#9aa89f','สายแบบมี IP (ไม่ใช่พอร์ตของ VLAN)']],
+nodes:L5N,links:L5L,
+steps:[{title:'แผนผัง Lab 5',text:'',notes:L5T}]},
+
+lab5Flow:{title:'PC ได้ IP จาก Switch Layer 3 แล้วออกอินเทอร์เน็ตผ่าน Router',w:860,h:420,legend:[[vlanColor.dhcp,'ข้อความ DHCP และข้อมูลที่วิ่งออกนอกห้อง'],[vlanColor[10],'ข้อมูลภายในห้องบัญชี (VLAN 10)']],
+nodes:L5N,links:L5L,
+tables:{
+b0:{title:'ตาราง DHCP ของ MLS1 (show ip dhcp binding)',headers:['IP Address ที่แจก','เครื่อง'],rows:[['–','ยังไม่ได้แจกให้เครื่องใด']]},
+b1:{title:'ตาราง DHCP ของ MLS1 (show ip dhcp binding)',headers:['IP Address ที่แจก','เครื่อง'],rows:[['192.168.10.11','PC-A1']]},
+m:{title:'สมุดบอกทางของ MLS1 (show ip route)',headers:['รหัส','ปลายทาง','ไปทางไหน'],rows:[['C','192.168.10.0/24 ห้องบัญชี','ต่ออยู่กับตัวเอง (interface vlan 10)'],['C','10.0.0.0/30 สายไป R1','ต่ออยู่กับตัวเอง (Gig0/1)'],['S*','ทุกที่ที่ไม่รู้จัก (0.0.0.0/0)','ส่งให้ R1 (10.0.0.1)']]},
+r:{title:'สมุดบอกทางของ R1 (show ip route)',headers:['รหัส','ปลายทาง','ไปทางไหน'],rows:[['C','10.0.0.0/30 สายไป MLS1','ต่ออยู่กับตัวเอง (Gig0/0)'],['C','203.0.113.0/24 ฝั่งอินเทอร์เน็ต','ต่ออยู่กับตัวเอง (Gig0/1)'],['S','192.168.10.0/24 ห้องบัญชี','ส่งให้ MLS1 (10.0.0.2)']]}},
+steps:[
+{title:'หน้าที่ของแต่ละตัว',text:'R1 คือประตูใหญ่ของตึกที่ออกสู่อินเทอร์เน็ต เหมือน Router ที่บ้าน MLS1 คือ Switch Layer 3 ทำสองหน้าที่ คือแจก IP (DHCP Server) และเป็นประตูห้องของ PC (Default Gateway) ส่วน WEB-SERVER คือเว็บไซต์บนอินเทอร์เน็ตที่จำลองขึ้น'},
+{moves:[{from:'A1',to:'MLS',label:'D: Discover'}],hl:['A1'],table:{name:'b0',hl:0},title:'D – PC-A1 ขอ IP',text:'PC-A1 เพิ่งเสียบสาย ยังไม่มี IP จึงตะโกนถามทั้งวง (Broadcast) ว่ามีใครแจก IP บ้าง'},
+{moves:[{from:'MLS',to:'A1',label:'O: Offer .10.11'}],hl:['MLS'],table:{name:'b0',hl:0},title:'O – MLS1 เสนอ IP',text:'MLS1 ได้ยินและเปิด Pool ที่ตั้งไว้ เลข .1 ถึง .10 ถูกกันไว้ จึงเสนอเลขแรกที่ว่าง คือ 192.168.10.11'},
+{moves:[{from:'A1',to:'MLS',label:'R: Request'}],hl:['A1'],table:{name:'b0',hl:0},title:'R – PC-A1 ขอใช้เลขนี้',text:'PC-A1 ตอบว่าขอใช้ 192.168.10.11'},
+{moves:[{from:'MLS',to:'A1',label:'A: Ack'}],hl:['A1','MLS'],subs:{A1:'192.168.10.11'},table:{name:'b1',hl:0},title:'A – ตกลง PC-A1 ได้ IP แล้ว',text:'MLS1 ยืนยันและจดลงตาราง PC-A1 ได้ IP 192.168.10.11, Gateway 192.168.10.1 ซึ่งเป็น IP ของ MLS1 เอง และ DNS 203.0.113.10'},
+{at:'A1',atLabel:'เปิด www.nvc.com',subs:{A1:'192.168.10.11'},hl:['A1'],title:'PC-A1 ต้องการเปิดเว็บ',text:'PC-A1 ถาม DNS ก่อนว่า www.nvc.com คือ IP ใด ได้คำตอบเป็น 203.0.113.10 ซึ่งอยู่คนละวง จึงต้องส่งออกทางประตูห้อง คือ Gateway 192.168.10.1 (MLS1)'},
+{moves:[{from:'A1',to:'MLS',label:'ถึง .113.10',v:10}],subs:{A1:'192.168.10.11'},hl:['MLS'],table:{name:'m',hl:2},title:'ถึงประตูห้อง MLS1 เปิดสมุด',text:'MLS1 ไม่มีวง 203.0.113.0 ในสมุด จึงใช้บรรทัด S* ที่บอกว่า ทุกที่ที่ไม่รู้จัก ให้ส่งให้ R1 บรรทัดนี้มาจากคำสั่ง ip route 0.0.0.0 0.0.0.0 10.0.0.1'},
+{moves:[{from:'MLS',to:'R1',label:'ถึง .113.10'}],subs:{A1:'192.168.10.11'},hl:['MLS','R1'],table:{name:'m',hl:2},title:'MLS1 ส่งต่อให้ R1',text:'ข้อมูลวิ่งไปตามสายวง 10.0.0.0/30 ถึง R1'},
+{moves:[{from:'R1',to:'SRV',label:'ถึง .113.10'}],subs:{A1:'192.168.10.11'},hl:['R1','SRV'],table:{name:'r',hl:1},title:'R1 ส่งออกอินเทอร์เน็ต',text:'R1 รู้จักวง 203.0.113.0 เพราะต่ออยู่กับตัวเอง (รหัส C) จึงส่งถึง WEB-SERVER'},
+{moves:[{from:'SRV',to:'R1',label:'ตอบกลับ'}],subs:{A1:'192.168.10.11'},hl:['R1'],table:{name:'r',hl:2},title:'ขากลับ: R1 ต้องรู้ทางกลับ',text:'คำตอบต้องกลับไปที่ 192.168.10.11 วงนี้ไม่ได้ต่อกับ R1 โดยตรง R1 จึงต้องมีบรรทัด S ที่ผู้ดูแลเขียนไว้ ถ้าไม่มี R1 จะทิ้งคำตอบ หลักเดียวกับ Lab 4'},
+{moves:[{from:'R1',to:'MLS',label:'ตอบกลับ'}],subs:{A1:'192.168.10.11'},hl:['R1','MLS'],table:{name:'r',hl:2},title:'R1 ส่งคืนให้ MLS1',text:'R1 ส่งคำตอบไปที่ 10.0.0.2 ตามบรรทัด S'},
+{moves:[{from:'MLS',to:'A1',label:'ตอบกลับ',v:10}],subs:{A1:'192.168.10.11'},hl:['A1','SRV'],table:{name:'m',hl:0},title:'สำเร็จ เปิดเว็บได้',text:'MLS1 รู้จักห้องบัญชีอยู่แล้ว (รหัส C) จึงส่งถึง PC-A1 สรุป: MLS1 แจก IP และเป็นประตูห้อง R1 เป็นทางออก และทั้งสองตัวต้องมีทางทั้งขาไปและขากลับ'}
+]},
 
 lab6Topo:{static:true,title:'แผนผัง Lab 6: Switch 3 ตัวต่อเป็นวง',w:760,h:410,cables:['Switch – Switch: Copper Cross-Over','PC – Switch: Copper Straight-Through'],legend:[['#5b4636','Trunk ระหว่าง Switch'],['#9aa89f','สายต่อ PC · วง 192.168.1.0/24']],
 nodes:[{id:'S1',x:380,y:80,label:'SW1 (Root)',sub:'Root Bridge',w:66},{id:'S2',x:190,y:240,label:'SW2',sub:'',w:58},{id:'S3',x:570,y:240,label:'SW3',sub:'',w:58},{id:'P1',x:190,y:360,label:'PC1',sub:'192.168.1.11'},{id:'P2',x:570,y:360,label:'PC2',sub:'192.168.1.12'}],
@@ -212,6 +239,29 @@ lab4Topo:{static:true,cables:['PC – Switch: Copper Straight-Through','Switch �
 nodes:[{id:'A1',x:75,y:100,label:'PC-A1',sub:'192.168.10.11',v:10},{id:'M1',x:75,y:280,label:'PC-M1',sub:'192.168.20.11',v:20},{id:'S1',x:215,y:190,label:'SW1',sub:'จาก Lab 3',w:46},{id:'R1',x:370,y:190,label:'R1',sub:'สำนักงานใหญ่',w:66},{id:'R2',x:615,y:190,label:'R2 (ใหม่)',sub:'สาขา',w:66},{id:'S3',x:615,y:320,label:'SW3 (ใหม่)',sub:'',w:58},{id:'B1',x:765,y:320,label:'PC-B1 (ใหม่)',sub:'192.168.30.11',w:66}],
 links:[['A1','S1','',10],['M1','S1','',20],['S1','R1','Trunk','trunk'],['R1','R2','วง 192.168.100.0/24 · Cross-Over'],['R2','S3',''],['S3','B1','']],
 steps:[{title:'แผนผัง Lab 4',text:'',notes:[{x:215,y:40,text:'สำนักงานใหญ่ (ต่อจาก Lab 3)'},{x:640,y:40,text:'สาขาใหม่ · วง 192.168.30.0/24'},{x:370,y:142,text:'Gig0/1 = 192.168.100.1'},{x:615,y:142,text:'Gig0/1 = 192.168.100.2'},{x:715,y:262,text:'Gig0/0 = 192.168.30.1'},{x:765,y:378,text:'Gateway 192.168.30.1'}]}]},
+
+snoopOff:{title:'ภาพที่ 1: ยังไม่เปิด DHCP Snooping',w:860,h:400,legend:[[vlanColor.dhcp,'ข้อความจากตัวจริง หรือจาก PC'],[vlanColor.bad,'ข้อความจากตัวปลอม']],
+nodes:SNN,links:[['PC','SW','พอร์ตทั่วไป'],['SW','OK','พอร์ตทั่วไป'],['SW','BAD','พอร์ตทั่วไป','bad']],
+steps:[
+{hl:['BAD'],subs:{SW:'ยังไม่เปิด Snooping'},title:'สถานการณ์',text:'บริษัทมี DHCP Server จริงอยู่แล้ว วันหนึ่งพนักงานนำ Router Wi-Fi จากบ้านมาเสียบกับพอร์ตในบริษัท Router บ้านเปิดการแจก IP ไว้ตั้งแต่ออกจากโรงงาน จึงกลายเป็นตัวแจก IP ตัวที่สองโดยไม่มีใครตั้งใจ'},
+{moves:[{from:'PC',to:'SW',label:'Discover: ขอ IP'}],hl:['PC'],subs:{SW:'ยังไม่เปิด Snooping'},title:'PC ตะโกนขอ IP',text:'PC-A1 เพิ่งเปิดเครื่อง ยังไม่รู้ว่าใครเป็นผู้แจก IP จึงตะโกนถามทั้งวง (Broadcast)'},
+{moves:[{from:'SW',to:'OK',label:'Discover'},{from:'SW',to:'BAD',label:'Discover'}],hl:['SW'],subs:{SW:'ยังไม่เปิด Snooping'},title:'ทั้งสองตัวได้ยินคำขอ',text:'Switch ส่งเสียงตะโกนไปทุกพอร์ต ทั้งตัวจริงและตัวปลอมจึงได้ยิน'},
+{moves:[{from:'OK',to:'SW',label:'Offer'},{from:'BAD',to:'SW',label:'Offer ปลอม',bad:true}],hl:['OK','BAD'],subs:{SW:'ยังไม่เปิด Snooping'},title:'ทั้งสองตัวเสนอ IP',text:'ตัวจริงเสนอ Gateway 192.168.10.1 ตัวปลอมเสนอ Gateway 192.168.10.254 ซึ่งเป็นตัวมันเอง Switch ไม่ได้ตรวจอะไร จึงส่งต่อให้ PC ทั้งสองข้อเสนอ'},
+{moves:[{from:'SW',to:'PC',label:'Offer ปลอม',bad:true}],hl:['PC'],subs:{SW:'ยังไม่เปิด Snooping',PC:'GW 192.168.10.254 (ผิด)'},title:'PC รับข้อเสนอที่มาถึงก่อน',text:'PC แยกไม่ออกว่าใครเป็นตัวจริง จึงรับข้อเสนอที่มาถึงก่อน ถ้าข้อเสนอของตัวปลอมมาถึงก่อน PC จะได้ Gateway ผิด'},
+{moves:[{from:'PC',to:'SW',label:'ข้อมูลออกเน็ต',bad:true}],hl:['PC'],subs:{SW:'ยังไม่เปิด Snooping',PC:'GW 192.168.10.254 (ผิด)'},title:'PC ส่งข้อมูลไปที่ Gateway ที่ได้มา',text:'เมื่อเปิดเว็บไซต์ PC จะส่งข้อมูลไปที่ Gateway ซึ่งตอนนี้คือตัวปลอม'},
+{moves:[{from:'SW',to:'BAD',label:'ข้อมูลออกเน็ต',bad:true}],hl:['BAD'],subs:{SW:'ยังไม่เปิด Snooping',PC:'GW 192.168.10.254 (ผิด)'},title:'ผลที่ตามมา',text:'ข้อมูลไปตกที่ตัวปลอม ถ้าเป็น Router บ้านที่เสียบโดยไม่ตั้งใจ PC จะออกอินเทอร์เน็ตไม่ได้ ถ้าเป็นผู้ไม่หวังดี ข้อมูลและรหัสผ่านจะถูกดักอ่าน ปัญหาเกิดเพียงบางเครื่อง จึงหาสาเหตุได้ยาก'}
+]},
+
+snoopOn:{title:'ภาพที่ 2: เปิด DHCP Snooping แล้ว',w:860,h:400,legend:[[vlanColor.dhcp,'ข้อความจากตัวจริง หรือจาก PC'],[vlanColor.bad,'ข้อความจากตัวปลอม']],
+nodes:SNN,links:[['PC','SW','Untrusted'],['SW','OK','Trusted'],['SW','BAD','Untrusted','bad']],
+steps:[
+{hl:['SW'],subs:{SW:'เปิด Snooping'},title:'ผู้ดูแลเปิด DHCP Snooping',text:'ผู้ดูแลบอก Switch ว่าพอร์ตที่ต่อไปหา DHCP Server จริงเป็นพอร์ตที่เชื่อถือได้ (Trusted) พอร์ตอื่นทั้งหมดเป็นพอร์ตทั่วไป (Untrusted) Switch ใช้กฎข้อเดียว: คำตอบแจก IP ต้องมาจากพอร์ต Trusted เท่านั้น'},
+{moves:[{from:'PC',to:'SW',label:'Discover: ขอ IP'}],hl:['PC'],subs:{SW:'เปิด Snooping'},title:'PC ตะโกนขอ IP เหมือนเดิม',text:'การขอ IP ส่งได้จากทุกพอร์ต Snooping ไม่ได้ห้าม PC ขอ IP'},
+{moves:[{from:'SW',to:'OK',label:'Discover'},{from:'SW',to:'BAD',label:'Discover'}],hl:['SW'],subs:{SW:'เปิด Snooping'},title:'ทั้งสองตัวยังได้ยินคำขอ',text:'Switch ยังส่งเสียงตะโกนไปทุกพอร์ตเหมือนเดิม'},
+{moves:[{from:'OK',to:'SW',label:'Offer'},{from:'BAD',to:'SW',label:'Offer ปลอม',bad:true}],drops:[{at:'SW',label:'ทิ้ง: มาจากพอร์ต Untrusted',dx:-40,dy:95}],hl:['SW'],subs:{SW:'เปิด Snooping'},title:'Switch ตรวจว่าคำตอบมาจากพอร์ตใด',text:'ข้อเสนอจากตัวจริงมาทางพอร์ต Trusted จึงผ่านได้ ข้อเสนอจากตัวปลอมมาทางพอร์ต Untrusted Switch จึงทิ้งทันที'},
+{moves:[{from:'SW',to:'PC',label:'Offer'}],hl:['PC'],subs:{SW:'เปิด Snooping'},title:'PC ได้ข้อเสนอจากตัวจริงเท่านั้น',text:'PC ไม่เคยเห็นข้อเสนอของตัวปลอมเลย จึงไม่มีทางเลือกผิด'},
+{moves:[{from:'SW',to:'PC',label:'Ack'}],hl:['PC','OK'],subs:{SW:'เปิด Snooping',PC:'GW 192.168.10.1 (ถูก)'},title:'ได้ค่าที่ถูกต้อง',text:'PC ขอและได้รับการยืนยันจากตัวจริง (Request และ Ack) Router บ้านยังเสียบอยู่ แต่แจก IP ให้ใครไม่ได้ เพราะคำตอบของมันถูกทิ้งที่ Switch ทุกครั้ง'}
+]},
 
 dhcp:{title:'DORA และ DHCP Snooping กัน Server ปลอม',w:760,h:360,legend:[[vlanColor.dhcp,'ข้อความ DHCP'],[vlanColor.bad,'ข้อความจาก Server ปลอม']],
 nodes:[{id:'PC',x:95,y:185,label:'PC-A1',sub:'ยังไม่มี IP',w:74},{id:'S1',x:340,y:185,label:'SW1',sub:'DHCP Snooping',w:72},{id:'R1',x:620,y:75,label:'R1',sub:'DHCP Server จริง',w:80},{id:'RG',x:620,y:300,label:'Server ปลอม',sub:'แจก Gateway ผิด',w:80,kind:'rogue'}],
