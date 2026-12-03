@@ -104,6 +104,7 @@ node --test tests/ipMath.test.mjs
 - `/#pt-packet-vlan-intro` รู้จัก VLAN ก่อนลงมือ (vlanConcept)
 - `/#pt-packet-intervlan-intro` ข้าม VLAN ต้องผ่าน Gateway (gateway)
 - `/#pt-packet-routing-intro` Router ส่งข้อมูลไปวงอื่นได้อย่างไร (routing)
+- `/#pt-packet-recap-routing` ทบทวนก่อนเรียนต่อ: ห้อง ประตู และสมุดบอกทาง (recap)
 - `/#pt-packet-dhcp-intro` DHCP แจก IP อัตโนมัติ (dhcp)
 - `/#pt-packet-stp-intro` STP กันวงในเครือข่าย (stp)
 - `/#pt-packet-lacp-intro` EtherChannel รวมหลายสายเป็นหนึ่ง (lacp)

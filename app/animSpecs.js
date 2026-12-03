@@ -1,5 +1,5 @@
 // Animated topology walkthroughs for unit 3. Coordinates use the SVG viewBox of each spec.
-export const vlanColor={0:'#3d5a80',10:'#2f7f73',20:'#c0672a',bad:'#b3261e',dhcp:'#3d5a80',console:'#6a4c93'};
+export const vlanColor={0:'#3d5a80',10:'#2f7f73',20:'#c0672a',bad:'#b3261e',dhcp:'#3d5a80',console:'#6a4c93',po:'#7b4fa8'};
 const V10='VLAN 10 · บัญชี',V20='VLAN 20 · การตลาด';
 
 export const animSpecs={
@@ -140,6 +140,63 @@ steps:[
 {down:[1],moves:[{from:'R3',to:'R2',label:'ping'}],hl:['R3','R2'],table:{name:'o2',hl:0},title:'ถึงสาขา',text:'R3 ส่งต่อให้ R2'},
 {down:[1],moves:[{from:'R2',to:'B1',label:'ping'}],hl:['A1','B1'],table:{name:'o2',hl:0},title:'สรุป',text:'Static Route ง่ายและควบคุมได้ชัดเจน แต่เมื่อเส้นทางเปลี่ยนต้องแก้เอง เหมาะกับเครือข่ายเล็กหรือสาขาที่มีทางออกทางเดียว Dynamic Routing ปรับตัวเองอัตโนมัติ เหมาะกับเครือข่ายใหญ่ที่มีหลายเส้นทาง'}
 ]},
+
+recap:{title:'ข้อมูลวิ่งอย่างไร: ห้องเดียวกัน ข้ามห้อง และข้ามไปสาขา',w:860,h:420,legend:[[vlanColor[10],'ห้องเขียว · VLAN 10 บัญชี'],[vlanColor[20],'ห้องส้ม · VLAN 20 การตลาด'],['#5b4636','Trunk'],[vlanColor[0],'ข้อมูลที่ออกไปสาขา']],
+nodes:[{id:'R1',x:300,y:95,label:'R1 = ประตู',sub:'มีสมุดบอกทาง',w:80},{id:'S1',x:300,y:230,label:'SW1 = ทางเดิน',sub:'',w:66},{id:'A1',x:110,y:365,label:'PC-A1',sub:'192.168.10.11',v:10},{id:'A2',x:300,y:365,label:'PC-A2',sub:'192.168.10.12',v:10},{id:'M1',x:490,y:365,label:'PC-M1',sub:'192.168.20.11',v:20},{id:'R2',x:600,y:95,label:'R2',sub:'ตึกสาขา',w:70},{id:'B1',x:790,y:95,label:'PC-B1',sub:'192.168.30.11'}],
+links:[['S1','R1','Trunk','trunk'],['A1','S1','',10],['A2','S1','',10],['S1','M1','',20],['R1','R2','สายระหว่างตึก'],['R2','B1','']],
+tables:{
+r1a:{title:'สมุดบอกทางของ R1 (คำสั่ง show ip route)',headers:['รหัส','ปลายทาง','ไปทางไหน'],rows:[['C','192.168.10.0 ห้องเขียว','ต่ออยู่กับตัวเอง'],['C','192.168.20.0 ห้องส้ม','ต่ออยู่กับตัวเอง'],['C','192.168.100.0 สายไป R2','ต่ออยู่กับตัวเอง'],['–','192.168.30.0 สาขา','ไม่มีในสมุด']]},
+r1b:{title:'สมุดบอกทางของ R1 หลังเขียน Static Route',headers:['รหัส','ปลายทาง','ไปทางไหน'],rows:[['C','192.168.10.0 ห้องเขียว','ต่ออยู่กับตัวเอง'],['C','192.168.20.0 ห้องส้ม','ต่ออยู่กับตัวเอง'],['C','192.168.100.0 สายไป R2','ต่ออยู่กับตัวเอง'],['S','192.168.30.0 สาขา','ส่งให้ R2 (192.168.100.2)']]},
+r2:{title:'สมุดบอกทางของ R2',headers:['รหัส','ปลายทาง','ไปทางไหน'],rows:[['C','192.168.30.0 สาขา','ต่ออยู่กับตัวเอง'],['C','192.168.100.0 สายไป R1','ต่ออยู่กับตัวเอง'],['S*','ทุกที่ที่ไม่รู้จัก (0.0.0.0/0)','ส่งให้ R1 (192.168.100.1)']]}},
+steps:[
+{title:'ภาพเดียวที่ต้องจำ',text:'VLAN คือห้องของแต่ละแผนก Switch คือทางเดินภายในตึก Router คือประตูระหว่างห้องและทางออกไปตึกอื่น และ Router มีสมุดบอกทางที่เรียกว่าตาราง Routing'},
+{moves:[{from:'A1',to:'S1',label:'ถึง A2',v:10}],hl:['A1','A2'],title:'กรณีที่ 1: คุยกับคนในห้องเดียวกัน',text:'PC-A1 กับ PC-A2 อยู่ห้องเขียวเหมือนกัน ข้อมูลเดินไปตามทางเดินคือ Switch'},
+{moves:[{from:'S1',to:'A2',label:'ถึง A2',v:10}],hl:['A1','A2'],title:'ถึงเลย ไม่ต้องผ่านประตู',text:'คุยกันในห้องเดียวกันไม่เกี่ยวกับ Router เลย นี่คือสิ่งที่ทำได้ตั้งแต่ Lab 2'},
+{at:'A1',atLabel:'M1 อยู่คนละห้อง',atV:10,hl:['A1','M1'],title:'กรณีที่ 2: คุยกับคนต่างห้อง',text:'PC-A1 ดูแล้วว่า PC-M1 อยู่คนละวง จึงต้องเดินออกทางประตูห้องตัวเองก่อน ประตูนี้คือ Default Gateway 192.168.10.1 ที่ตั้งไว้ในเครื่อง'},
+{moves:[{from:'A1',to:'S1',label:'ถึง M1',v:10}],hl:['A1','S1'],title:'เดินไปที่ประตู',text:'ข้อมูลยังเป็นสีเขียว เพราะยังอยู่ในห้องเขียว'},
+{moves:[{from:'S1',to:'R1',label:'ถึง M1',tag:'10',v:10}],hl:['R1'],title:'ถึงประตูห้องเขียว',text:'Switch ส่งขึ้นสาย Trunk ไปหา R1 ป้ายแท็ก 10 บอกว่ามาจากห้องเขียว'},
+{moves:[{from:'R1',to:'S1',label:'ถึง M1',tag:'20',v:20}],hl:['R1'],title:'R1 พาเข้าประตูห้องส้ม',text:'R1 เปลี่ยนเป็นแท็ก 20 แล้วส่งกลับลงสายเส้นเดิม สีของข้อมูลเปลี่ยนจากเขียวเป็นส้ม จุดนี้คือ Inter-VLAN Routing'},
+{moves:[{from:'S1',to:'M1',label:'ถึง M1',v:20}],hl:['A1','M1'],title:'ถึง PC-M1 (Lab 3)',text:'สรุป: ข้ามห้องต้องผ่านประตูเสมอ ถ้าเครื่องไม่ได้ตั้ง Default Gateway ก็จะหาประตูไม่เจอ'},
+{moves:[{from:'S1',to:'R1',label:'ถึง B1',tag:'10',v:10}],hl:['A1','B1'],table:{name:'r1a',hl:3},title:'กรณีที่ 3: ส่งไปตึกสาขา',text:'PC-A1 ต้องการส่งถึง PC-B1 ที่สาขา ข้อมูลออกประตู R1 เหมือนกรณีที่ 2 แต่คราวนี้ R1 ต้องเปิดสมุดหาว่าวง 192.168.30.0 ไปทางไหน'},
+{at:'R1',atLabel:'เปิดสมุด',drops:[{at:'R1',label:'ไม่มีในสมุด → ทิ้ง',dx:-190,dy:62}],hl:['R1'],table:{name:'r1a',hl:3},title:'ไม่มีในสมุด ข้อมูลถูกทิ้ง',text:'R1 รู้จักเฉพาะวงที่ต่ออยู่กับตัวเอง (รหัส C) วงสาขาต่ออยู่กับ R2 R1 จึงไม่รู้จัก นี่คือเหตุผลที่ตอนเริ่ม Lab 4 ping ไปสาขาไม่ได้'},
+{at:'R1',atLabel:'เขียน ip route เพิ่ม',hl:['R1'],table:{name:'r1b',hl:3},title:'ผู้ดูแลเขียนทางเพิ่มลงสมุด',text:'คำสั่ง ip route 192.168.30.0 255.255.255.0 192.168.100.2 อ่านว่า ถ้าจะไปวงสาขา ให้ส่งให้ R2 สมุดจึงมีบรรทัดรหัส S เพิ่มขึ้น'},
+{moves:[{from:'R1',to:'R2',label:'ถึง B1'}],hl:['R1','R2'],table:{name:'r1b',hl:3},title:'R1 ส่งต่อให้ R2',text:'ตอนนี้ R1 รู้ทางแล้ว จึงส่งข้ามสายระหว่างตึกไปหา R2'},
+{moves:[{from:'R2',to:'B1',label:'ถึง B1'}],hl:['R2','B1'],table:{name:'r2',hl:0},title:'ถึง PC-B1 แต่ยังไม่จบ',text:'วงสาขาต่ออยู่กับ R2 เอง (รหัส C) จึงส่งถึง PC-B1 ได้ แต่ ping ต้องได้คำตอบกลับมาด้วย'},
+{moves:[{from:'B1',to:'R2',label:'ตอบกลับ'}],hl:['B1','R2'],table:{name:'r2',hl:2},title:'ขากลับใช้สมุดของ R2',text:'คำตอบต้องกลับไปหา 192.168.10.11 ซึ่ง R2 ไม่ได้ต่ออยู่ R2 จึงใช้บรรทัด S* ที่เขียนว่า ทุกที่ที่ไม่รู้จัก ให้ส่งให้ R1 บรรทัดนี้คือ Default Route'},
+{moves:[{from:'R2',to:'R1',label:'ตอบกลับ'}],hl:['R2','R1'],table:{name:'r2',hl:2},title:'กลับถึง R1',text:'ถ้าลืมเขียนบรรทัดนี้ให้ R2 ข้อมูลไปถึงสาขาได้ แต่คำตอบกลับไม่ได้ ping จึงยังไม่ผ่าน'},
+{moves:[{from:'R1',to:'S1',label:'ตอบกลับ',tag:'10',v:10}],hl:['R1'],table:{name:'r1b',hl:0},title:'R1 ส่งเข้าห้องเขียว',text:'R1 รู้จักห้องเขียวอยู่แล้ว (รหัส C) จึงส่งเข้าห้องได้ทันที'},
+{moves:[{from:'S1',to:'A1',label:'ตอบกลับ',v:10}],hl:['A1','B1'],title:'สำเร็จทั้งขาไปและขากลับ (Lab 4)',text:'สรุปทั้งหมด: ห้องเดียวกัน เดินผ่านทางเดินได้เลย ข้ามห้อง ต้องออกประตูคือ Gateway ไปตึกอื่น Router ต้องมีทางในสมุดทั้งขาไปและขากลับ'}
+]},
+
+lab1Topo:{static:true,title:'แผนผัง Lab 1: PC 2 เครื่องกับ Switch 1 ตัว',w:640,h:220,cables:['PC – Switch: Copper Straight-Through (หรือให้โปรแกรมเลือกอัตโนมัติ)'],legend:[['#9aa89f','วงเดียวกัน 192.168.1.0/24']],
+nodes:[{id:'P0',x:100,y:130,label:'PC0',sub:'192.168.1.10'},{id:'S',x:320,y:130,label:'Switch0',sub:'Switch 2960',w:58},{id:'P1',x:540,y:130,label:'PC1',sub:'192.168.1.20'}],
+links:[['P0','S','Switch Fa0/1'],['S','P1','Switch Fa0/2']],
+steps:[{title:'แผนผัง Lab 1',text:'',notes:[{x:320,y:45,text:'Subnet Mask 255.255.255.0 ทั้งสองเครื่อง'}]}]},
+
+lab5Topo:{static:true,title:'แผนผัง Lab 5: DHCP Server บน R1 และพอร์ต Trusted',w:760,h:420,cables:['PC – Switch: Copper Straight-Through','Server – Switch: Copper Straight-Through','Switch – Switch: Copper Cross-Over','Switch – Router: Copper Straight-Through'],legend:[[vlanColor[10],'VLAN 10 · Pool ACCOUNTING'],[vlanColor[20],'VLAN 20 · Pool MARKETING'],['#5b4636','Trunk · ตั้งเป็น Trusted'],[vlanColor.bad,'Server ปลอม (ใช้ทดสอบในขั้นที่ 4)']],
+nodes:[{id:'R1',x:300,y:75,label:'R1 = DHCP Server จริง',sub:'แจก IP ทั้ง VLAN 10 และ VLAN 20',w:150},{id:'X',x:75,y:220,label:'Server ปลอม',sub:'192.168.10.200',w:62,kind:'rogue'},{id:'S1',x:300,y:220,label:'SW1',sub:'อาคาร 1',w:58},{id:'S2',x:580,y:220,label:'SW2',sub:'อาคาร 2',w:58},{id:'A1',x:150,y:350,label:'PC-A1',sub:'รับ IP อัตโนมัติ',v:10},{id:'M1',x:360,y:350,label:'PC-M1',sub:'รับ IP อัตโนมัติ',v:20},{id:'A2',x:520,y:350,label:'PC-A2',sub:'รับ IP อัตโนมัติ',v:10},{id:'M2',x:690,y:350,label:'PC-M2',sub:'รับ IP อัตโนมัติ',v:20}],
+links:[['S1','R1','Gig0/2 · Trusted','trunk'],['S1','S2','Gig0/1 · Trusted ทั้งสองฝั่ง','trunk'],['X','S1','Fa0/3','bad'],['A1','S1','',10],['S1','M1','',20],['A2','S2','',10],['S2','M2','',20]],
+steps:[{title:'แผนผัง Lab 5',text:'',notes:[{x:600,y:62,text:'พอร์ตที่ต่อ PC และ Server ปลอม'},{x:600,y:86,text:'เป็น Untrusted (ค่าเริ่มต้น)'},{x:600,y:110,text:'คำตอบ DHCP จากพอร์ตเหล่านี้ถูกทิ้ง',bad:true}]}]},
+
+lab6Topo:{static:true,title:'แผนผัง Lab 6: Switch 3 ตัวต่อเป็นวง',w:760,h:410,cables:['Switch – Switch: Copper Cross-Over','PC – Switch: Copper Straight-Through'],legend:[['#5b4636','Trunk ระหว่าง Switch'],['#9aa89f','สายต่อ PC · วง 192.168.1.0/24']],
+nodes:[{id:'S1',x:380,y:80,label:'SW1 (Root)',sub:'Root Bridge',w:66},{id:'S2',x:190,y:240,label:'SW2',sub:'',w:58},{id:'S3',x:570,y:240,label:'SW3',sub:'',w:58},{id:'P1',x:190,y:360,label:'PC1',sub:'192.168.1.11'},{id:'P2',x:570,y:360,label:'PC2',sub:'192.168.1.12'}],
+links:[['S1','S2','SW1 Gig0/1 – SW2 Gig0/1','trunk'],['S1','S3','SW1 Gig0/2 – SW3 Gig0/1','trunk'],['S2','S3','Gig0/2 – Gig0/2','trunk'],['S2','P1','Fa0/1'],['S3','P2','Fa0/1']],
+steps:[{title:'แผนผัง Lab 6',text:'',notes:[{x:380,y:205,text:'สายเส้นนี้ทำให้เกิดวง'},{x:380,y:325,text:'STP ปิดพอร์ตฝั่งหนึ่งของสาย SW2 – SW3'},{x:380,y:349,text:'(จุดสีส้มที่ค้างอยู่ใน Packet Tracer)'}]}]},
+
+lab7Topo:{static:true,title:'แผนผัง Lab 7: เพิ่มสาย 2 เส้นระหว่าง SW1 และ SW2',w:760,h:380,cables:['Switch – Switch: Copper Cross-Over (ทุกเส้นระหว่าง SW1 และ SW2)','PC – Switch: Copper Straight-Through'],legend:[[vlanColor[10],'VLAN 10 · บัญชี'],[vlanColor[20],'VLAN 20 · การตลาด'],['#5b4636','Trunk Gig0/1 (เดิมจาก Lab 2)'],[vlanColor.po,'สายใหม่ Fa0/23 และ Fa0/24 = Port-channel 1']],
+nodes:[{id:'A1',x:90,y:110,label:'PC-A1',sub:'192.168.10.11',v:10},{id:'M1',x:90,y:300,label:'PC-M1',sub:'192.168.20.11',v:20},{id:'S1',x:290,y:205,label:'SW1',sub:'อาคาร 1',w:58},{id:'S2',x:470,y:205,label:'SW2',sub:'อาคาร 2',w:58},{id:'A2',x:670,y:110,label:'PC-A2',sub:'192.168.10.12',v:10},{id:'M2',x:670,y:300,label:'PC-M2',sub:'192.168.20.12',v:20}],
+links:[['S1','S2','Gig0/1','trunk',-20],['S1','S2','','po',4],['S1','S2','','po',22],['A1','S1','Fa0/1',10],['M1','S1','Fa0/2',20],['S2','A2','Fa0/1',10],['S2','M2','Fa0/2',20]],
+steps:[{title:'แผนผัง Lab 7',text:'',notes:[{x:380,y:262,text:'Fa0/23 – Fa0/23'},{x:380,y:286,text:'Fa0/24 – Fa0/24'},{x:380,y:315,text:'รวมเป็น Port-channel 1'}]}]},
+
+lab8Topo:{static:true,title:'แผนผัง Lab 8: ออกอินเทอร์เน็ตผ่าน ISP',w:860,h:400,cables:['PC และ Server – Switch: Copper Straight-Through','Switch – Router: Copper Straight-Through','Router – Router (R1 กับ ISP): Copper Cross-Over','Router – PC หรือ Server ที่ต่อตรง (ฝั่ง ISP): Copper Cross-Over'],legend:[[vlanColor[10],'VLAN 10'],[vlanColor[20],'VLAN 20'],['#5b4636','Trunk'],['#9aa89f','สายทั่วไป']],
+nodes:[{id:'LAN',x:95,y:110,label:'PC ทุกแผนก',sub:'Private IP 192.168.x.x',w:80,v:20},{id:'WEB',x:95,y:300,label:'Web Server ภายใน',sub:'192.168.10.5 · SW1 Fa0/4',w:80,v:10},{id:'S1',x:255,y:205,label:'SW1',sub:'',w:46},{id:'R1',x:420,y:205,label:'R1 (NAT)',sub:'Gig0/2 = 203.0.113.2',w:80},{id:'ISP',x:640,y:205,label:'ISP',sub:'Gig0/0 = 203.0.113.1',w:78},{id:'SRV',x:780,y:85,label:'Server',sub:'8.8.8.8',w:64},{id:'PCO',x:780,y:330,label:'PC-Outside',sub:'198.51.100.10',w:64}],
+links:[['LAN','S1',''],['WEB','S1','',10],['S1','R1','Trunk','trunk'],['R1','ISP','วง 203.0.113.0/24'],['ISP','SRV','Gig0/1 · 8.8.8.1'],['ISP','PCO','Gig0/2 · 198.51.100.1']],
+steps:[{title:'แผนผัง Lab 8',text:'',notes:[{x:230,y:40,text:'ภายในบริษัท (inside)'},{x:690,y:40,text:'อินเทอร์เน็ต (outside)'},{x:420,y:280,text:'ip nat inside: พอร์ตฝั่ง LAN'},{x:420,y:304,text:'ip nat outside: Gig0/2'},{x:255,y:370,text:'R2 และสาขาจาก Lab 4 ส่งข้อมูลผ่าน R1 เช่นกัน'}]}]},
+
+lab9Topo:{static:true,title:'แผนผัง Lab 9: ตำแหน่งที่ติด ACL บน R1',w:760,h:400,legend:[[vlanColor[10],'VLAN 10 · บัญชี'],[vlanColor[20],'VLAN 20 · การตลาด'],['#9aa89f','สาขาและอินเทอร์เน็ต']],
+nodes:[{id:'ACC',x:120,y:95,label:'VLAN 10 · บัญชี',sub:'Web 192.168.10.5',w:92,v:10},{id:'MKT',x:120,y:305,label:'VLAN 20 · การตลาด',sub:'192.168.20.0/24',w:92,v:20},{id:'R1',x:380,y:200,label:'R1',sub:'ติด ACL ทั้ง 3 ข้อ',w:72},{id:'BR',x:640,y:305,label:'R2 · สาขา',sub:'192.168.30.0/24',w:86},{id:'NET',x:640,y:95,label:'อินเทอร์เน็ต',sub:'8.8.8.8',w:86}],
+links:[['ACC','R1','Gig0/0.10',10],['MKT','R1','Gig0/0.20',20],['R1','BR','Gig0/1'],['R1','NET','Gig0/2']],
+steps:[{title:'แผนผัง Lab 9',text:'',notes:[{x:150,y:190,text:'ข้อ 1: ACL 5',bad:true},{x:150,y:212,text:'ขาออกที่ Gig0/0.10',bad:true},{x:640,y:200,text:'ข้อ 2: BRANCH-IN',bad:true},{x:640,y:222,text:'ขาเข้าที่ Gig0/1',bad:true},{x:430,y:285,text:'ข้อ 3: access-class 10',bad:true},{x:430,y:307,text:'ที่ line vty ของ R1',bad:true}]}]},
 
 lab2Topo:{static:true,cables:['PC – Switch: Copper Straight-Through','Switch – Switch: Copper Cross-Over'],title:'แผนผัง Lab 2: สองอาคาร สองแผนก',w:760,h:370,legend:[[vlanColor[10],'VLAN 10 · บัญชี · 192.168.10.0/24'],[vlanColor[20],'VLAN 20 · การตลาด · 192.168.20.0/24'],['#5b4636','Trunk']],
 nodes:[{id:'A1',x:90,y:110,label:'PC-A1',sub:'192.168.10.11',v:10},{id:'M1',x:90,y:300,label:'PC-M1',sub:'192.168.20.11',v:20},{id:'S1',x:290,y:205,label:'SW1',sub:'Switch 2960',w:58},{id:'S2',x:470,y:205,label:'SW2',sub:'Switch 2960',w:58},{id:'A2',x:670,y:110,label:'PC-A2',sub:'192.168.10.12',v:10},{id:'M2',x:670,y:300,label:'PC-M2',sub:'192.168.20.12',v:20}],

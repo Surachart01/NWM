@@ -139,7 +139,7 @@ h('Realtime และ Simulation'),p('เริ่มตั้งค่าใน
 h('จุดที่ต้องตรวจระหว่างใช้งาน'),p('ตรวจสายให้ครบ รอไฟเชื่อมต่อพร้อมใช้งาน ตรวจ IP ไม่ให้ซ้ำ และตรวจ Subnet Mask หลังกรอก IP เพราะโปรแกรมอาจเติมค่าให้อัตโนมัติ')
 ]},
 {id:'packet-lab1',title:'Lab 1 ต่อเครือข่ายแรกและทดสอบ ping',subtitle:'PC 2 เครื่องและ Switch 1 ตัวในวงเดียวกัน',phase:'ปฏิบัติ Lab 1',goal:'สร้างเครือข่าย PC–Switch ตั้ง IP Address และทดสอบการติดต่อด้วย ping ได้',blocks:[
-h('แผนผังและที่อยู่ที่ใช้'),f('PC0 ──── Switch0 ──── PC1'),
+h('แผนผังและที่อยู่ที่ใช้'),a('lab1Topo'),
 t(['อุปกรณ์','IP Address','Subnet Mask','พอร์ต Switch'],[['PC0','192.168.1.10','255.255.255.0','Fa0/1'],['PC1','192.168.1.20','255.255.255.0','Fa0/2']]),
 h('ขั้นที่ 1 วางอุปกรณ์'),p('เลือก Network Devices → Switches แล้วลาก 2960 มาวางกลางพื้นที่ทำงาน จากนั้นเลือก End Devices → End Devices แล้วลาก PC มาวาง 2 เครื่อง ทางซ้ายและขวาของ Switch'),
 h('ขั้นที่ 2 ต่อสาย'),p('เลือก Connections แล้วเลือกสายรูปสายฟ้า Automatically Choose Connection Type คลิก PC0 แล้วคลิก Switch0 จากนั้นทำแบบเดียวกันกับ PC1 โปรแกรมจะเลือกชนิดสายและพอร์ตให้'),
@@ -295,6 +295,13 @@ h('ขั้นที่ 4 ทดสอบและตรวจสอบ'),t(['�
 h('ข้อผิดพลาดที่พบบ่อย'),t(['อาการ','สาเหตุ','วิธีแก้'],[['ping ระหว่าง R1 กับ R2 ไม่ได้','ลืม no shutdown หรือ IP คนละวง','show ip interface brief ทั้งสองฝั่ง'],['ping ไปได้แต่ไม่กลับ','เพิ่มเส้นทางฝั่งเดียว','ตรวจ show ip route ทั้ง R1 และ R2'],['เส้นทางไม่ขึ้นในตาราง','Next hop ผิด หรือพอร์ตที่ไป Next hop ยัง down','แก้ IP Next hop ให้เป็น IP ของ Router ฝั่งตรงข้าม']]),
 p('บันทึกไฟล์เป็น Lab4_รหัสนักศึกษา.pkt')
 ]},
+{id:'packet-recap-routing',anim:'recap',title:'ทบทวนก่อนเรียนต่อ: ห้อง ประตู และสมุดบอกทาง',subtitle:'สรุป Inter-VLAN และ Routing จาก Lab 3 และ Lab 4',phase:'ทบทวน',goal:'อธิบายได้ว่าข้อมูลวิ่งอย่างไรเมื่อส่งภายในห้องเดียวกัน ส่งข้ามห้อง และส่งข้ามไปสาขา และต้องตั้งค่าอะไรในแต่ละกรณี',blocks:[
+h('ภาพเดียวที่ต้องจำ'),t(['คำ','เปรียบเหมือน','หน้าที่'],[['VLAN','ห้องของแต่ละแผนก','แยกเครื่องแต่ละแผนกออกจากกัน'],['Switch','ทางเดินภายในตึก','ส่งข้อมูลภายในห้องเดียวกัน'],['Router','ประตูระหว่างห้อง และทางออกไปตึกอื่น','ส่งข้อมูลข้ามวง'],['Default Gateway','ประตูห้องของตัวเอง','ทุกเครื่องต้องรู้ว่าประตูห้องตนอยู่ที่ IP ใด'],['ตาราง Routing','สมุดบอกทางของ Router','Router เปิดสมุดทุกครั้งก่อนส่ง ถ้าไม่มีในสมุดจะทิ้งข้อมูล'],['Static Route','ทางที่ผู้ดูแลเขียนเพิ่มลงสมุด','บอก Router ว่าวงที่ไม่ได้ต่ออยู่ต้องส่งต่อให้ใคร'],['Default Route','ป้าย ทุกที่ที่ไม่รู้จักให้ไปทางนี้','ใช้กับ Router ที่มีทางออกทางเดียว เช่น สาขา']]),
+h('สามกรณีที่ต้องอธิบายได้'),t(['กรณี','ข้อมูลวิ่งอย่างไร','ต้องตั้งค่าอะไร','เรียนใน'],[['ห้องเดียวกัน เช่น PC-A1 ไป PC-A2','ผ่าน Switch แล้วถึงปลายทางเลย','VLAN และ Trunk','Lab 2'],['ข้ามห้องในตึกเดียวกัน เช่น PC-A1 ไป PC-M1','ออกประตูห้องเขียวที่ R1 แล้วเข้าประตูห้องส้ม','Default Gateway ที่ PC และพอร์ตย่อยบน R1','Lab 3'],['ข้ามไปตึกสาขา เช่น PC-A1 ไป PC-B1','R1 เปิดสมุด ส่งต่อให้ R2 แล้ว R2 ส่งถึงปลายทาง ขากลับ R2 ส่งคืนให้ R1','Static Route บน R1 และ Default Route บน R2','Lab 4']]),
+n('ประโยคสรุปสำหรับพูดก่อนเริ่มเรื่องใหม่: ห้องเดียวกันเดินผ่านทางเดินได้เลย ข้ามห้องต้องออกประตูคือ Gateway ส่วนไปตึกอื่น Router ต้องมีทางในสมุดทั้งขาไปและขากลับ'),
+h('คำถามทบทวนก่อนเรียนต่อ'),t(['ข้อ','คำถาม'],[['1','PC-A1 ส่งถึง PC-A2 ข้อมูลต้องผ่าน R1 หรือไม่ เพราะเหตุใด'],['2','ถ้า PC-M1 ไม่ได้ตั้ง Default Gateway จะ ping ถึง PC-A1 ได้หรือไม่'],['3','ถ้าเขียน Static Route ให้ R1 แล้ว แต่ลืมเขียน Default Route ให้ R2 จะ ping จาก PC-A1 ถึง PC-B1 ได้หรือไม่']]),
+h('เชื่อมไปเรื่องถัดไป'),p('ทุกกรณีที่ผ่านมา เครื่องต้องมี IP Address และ Default Gateway ที่ถูกต้อง ซึ่งผู้เรียนต้องตั้งเองทีละเครื่อง ถ้าบริษัทมีหลายร้อยเครื่องจะเสียเวลาและมีโอกาสตั้งผิด เรื่องถัดไปคือ DHCP ซึ่งให้ Router แจก IP Address และ Gateway ให้ทุกเครื่องโดยอัตโนมัติ')
+]},
 {id:'packet-dhcp-intro',anim:'dhcp',title:'DHCP แจก IP อัตโนมัติ',subtitle:'DORA, Lease, DHCP Relay และ DHCP Snooping',phase:'แนวคิด DHCP',goal:'อธิบายข้อมูลที่ DHCP แจก ขั้นตอน DORA ความหมายของ Lease และหลักการป้องกัน DHCP Server ปลอมได้',blocks:[
 h('ทำไมต้องใช้ DHCP'),p('ถ้าตั้ง IP เองทีละเครื่อง เมื่อมีหลายร้อยเครื่องจะเสียเวลามาก พิมพ์ผิดง่าย และเกิด IP ซ้ำ โทรศัพท์และโน้ตบุ๊กที่ย้ายไปมาก็ต้องตั้งใหม่ทุกครั้ง DHCP ให้ Server แจกค่าให้อัตโนมัติทันทีที่เครื่องเชื่อมต่อ'),
 n('เปรียบเทียบ: DHCP Server เหมือนพนักงานต้อนรับโรงแรม แขกมาถึงก็ได้กุญแจห้อง (IP) พร้อมแผนที่ทางออก (Gateway) และเบอร์โทรสอบถาม (DNS) มีกำหนดวันคืนห้อง (Lease) และพนักงานจดไว้ว่าห้องไหนมีคนพักแล้ว'),
@@ -311,10 +318,13 @@ h('สรุปก่อนเข้า Lab 5'),t(['คำ','จำสั้น 
 {id:'packet-dhcp',title:'Lab 5 แจก IP อัตโนมัติด้วย DHCP',subtitle:'DHCP Server บน Router และ DHCP Snooping',phase:'Lab 5',demo:'cliDhcp',goal:'ตั้ง DHCP Pool แยกตาม VLAN ให้เครื่องรับ IP อัตโนมัติ และป้องกัน DHCP Server ปลอมด้วย DHCP Snooping',blocks:[n('บทนี้เน้นลงมือทำ แนวคิดและคำอธิบายอยู่ในบทก่อนหน้า "DHCP แจก IP อัตโนมัติ" ควรอ่านก่อนเริ่ม'),
 
 h('สถานการณ์'),p('พนักงานเพิ่มขึ้นทุกเดือน การตั้ง IP ทีละเครื่องเสียเวลาและเสี่ยงต่อ IP ซ้ำ บริษัทจึงให้ R1 แจก IP อัตโนมัติแยกตามแผนก และต้องกันไม่ให้ใครนำอุปกรณ์มาแจก IP ปลอม'),
+h('แผนผัง'),a('lab5Topo'),
 h('ขั้นที่ 1 ตั้ง DHCP Server บน R1'),f('ip dhcp excluded-address 192.168.10.1 192.168.10.10\nip dhcp excluded-address 192.168.20.1 192.168.20.10\nip dhcp pool ACCOUNTING\n network 192.168.10.0 255.255.255.0\n default-router 192.168.10.1\n dns-server 8.8.8.8\n exit\nip dhcp pool MARKETING\n network 192.168.20.0 255.255.255.0\n default-router 192.168.20.1\n dns-server 8.8.8.8\n end\nwrite memory'),
 h('ขั้นที่ 2 ให้ PC รับ IP อัตโนมัติ'),p('คลิก PC แต่ละเครื่อง Desktop → IP Configuration เลือก DHCP รอจนขึ้น DHCP request successful จะเห็น IP, Gateway และ DNS ถูกเติมให้ หรือใช้คำสั่ง ipconfig /renew ใน Command Prompt'),
 t(['ตรวจ','ผลที่ควรได้'],[['PC ใน VLAN 10','ได้ IP 192.168.10.11 ขึ้นไป Gateway 192.168.10.1'],['PC ใน VLAN 20','ได้ IP 192.168.20.11 ขึ้นไป Gateway 192.168.20.1'],['R1# show ip dhcp binding','เห็นรายการ IP ที่แจกคู่กับ MAC ของแต่ละเครื่อง'],['ping ข้าม VLAN','ยังได้เหมือนเดิม']]),
-h('ขั้นที่ 3 เปิด DHCP Snooping'),p('DHCP Snooping คือการให้ Switch ตรวจข้อความ DHCP ทุกข้อความที่ผ่านเข้ามา Switch ยอมให้คำตอบจาก DHCP Server ผ่านได้เฉพาะพอร์ตที่ผู้ดูแลกำหนดว่าเชื่อถือได้ (Trusted Port) พอร์ตอื่นทั้งหมดเป็น Untrusted Port หากมีคำตอบ DHCP เข้ามาทางพอร์ตเหล่านั้น Switch จะทิ้งทันที ส่วนคำขอ IP จากเครื่องลูกข่ายยังส่งได้ตามปกติ'),
+h('ขั้นที่ 3 เปิด DHCP Snooping'),p('DHCP Snooping คือการให้ Switch ตรวจข้อความ DHCP ทั้ง 4 ขั้นของ DORA ที่ผ่านเข้ามา Switch ยอมให้คำตอบจาก DHCP Server ผ่านได้เฉพาะพอร์ตที่ผู้ดูแลกำหนดว่าเชื่อถือได้ (Trusted Port) พอร์ตอื่นทั้งหมดเป็น Untrusted Port หากมีคำตอบ DHCP เข้ามาทางพอร์ตเหล่านั้น Switch จะทิ้งทันที ส่วนคำขอ IP จากเครื่องลูกข่ายยังส่งได้ตามปกติ'),
+t(['ขั้น DORA','ผู้ส่ง','ผ่านพอร์ต Untrusted ได้หรือไม่'],[['Discover','PC ส่งเพื่อขอ IP','ได้'],['Offer','DHCP Server เสนอ IP','ไม่ได้ Switch ทิ้ง ผ่านได้เฉพาะ Trusted Port'],['Request','PC ยืนยันว่าจะรับ IP','ได้'],['Ack','DHCP Server ตอบรับ','ไม่ได้ Switch ทิ้ง ผ่านได้เฉพาะ Trusted Port']]),
+n('จำง่าย ๆ: ข้อความที่ PC ส่ง (Discover และ Request) ผ่านได้ทุกพอร์ต ข้อความที่ Server ส่ง (Offer และ Ack) ผ่านได้เฉพาะ Trusted Port Server ปลอมที่ต่อกับพอร์ตทั่วไปจึงส่ง Offer ไปไม่ถึง PC ตั้งแต่ขั้นที่ 2'),
 n('เปรียบเทียบ: DHCP Snooping เหมือนเจ้าหน้าที่รักษาความปลอดภัยที่ประตูทุกบาน ยอมรับบัตรประจำที่นั่งเฉพาะที่ส่งมาจากประตูของฝ่ายบุคคล (Trusted Port) หากมีผู้แจกบัตรปลอมจากประตูอื่น บัตรนั้นจะถูกยึดทันที'),
 t(['ถ้าไม่เปิด DHCP Snooping','ผลที่ตามมา'],[['ผู้ใช้นำ Router Wi-Fi จากบ้านมาเสียบกับพอร์ตของ Switch','Router ตัวนั้นแจก IP คนละวงหรือ Gateway ผิด เครื่องที่รับ IP จากตัวนั้นใช้งานเครือข่ายไม่ได้'],['ผู้ไม่หวังดีตั้ง DHCP Server ปลอม และแจก Gateway เป็นเครื่องของตนเอง','ข้อมูลของทุกเครื่องวิ่งผ่านเครื่องผู้ไม่หวังดีก่อน รหัสผ่านและข้อมูลสำคัญถูกดักอ่านได้'],['มี DHCP Server มากกว่าหนึ่งตัวในวงเดียวกัน','เครื่องลูกข่ายรับคำตอบที่มาถึงก่อน จึงเกิดปัญหาเพียงบางเครื่องและหาสาเหตุได้ยาก']]),
 t(['พอร์ต','ตั้งเป็น','เหตุผล'],[['SW1 Gig0/2 (ต่อกับ R1)','Trusted','เป็นทางที่ DHCP Server จริงอยู่'],['SW1 Gig0/1 และ SW2 Gig0/1 (Trunk ระหว่าง Switch)','Trusted','คำตอบจาก R1 ต้องผ่านสายเส้นนี้ไปถึงเครื่องที่ต่อกับ SW2'],['พอร์ต FastEthernet ที่ต่อ PC','Untrusted (ค่าเริ่มต้น)','เครื่องลูกข่ายไม่มีหน้าที่แจก IP']]),f('SW1(config)# ip dhcp snooping\nSW1(config)# ip dhcp snooping vlan 10,20\nSW1(config)# no ip dhcp snooping information option\nSW1(config)# interface gigabitEthernet0/1\nSW1(config-if)# ip dhcp snooping trust\nSW1(config-if)# interface gigabitEthernet0/2\nSW1(config-if)# ip dhcp snooping trust\n\nSW2(config)# ip dhcp snooping\nSW2(config)# ip dhcp snooping vlan 10,20\nSW2(config)# no ip dhcp snooping information option\nSW2(config)# interface gigabitEthernet0/1\nSW2(config-if)# ip dhcp snooping trust'),
@@ -341,7 +351,7 @@ h('สรุปก่อนเข้า Lab 6'),t(['คำ','จำสั้น 
 {id:'packet-stp',title:'Lab 6 กันวงด้วย STP',subtitle:'Rapid PVST+, Root Bridge, PortFast, BPDU Guard และ Loop Guard',phase:'Lab 6',demo:'cliStp',goal:'อธิบายอันตรายของ Layer 2 Loop กำหนด Root Bridge อ่านบทบาทพอร์ตจาก show spanning-tree และทดสอบสลับสายสำรองได้',blocks:[n('บทนี้เน้นลงมือทำ แนวคิดและคำอธิบายอยู่ในบทก่อนหน้า "STP กันวงในเครือข่าย" ควรอ่านก่อนเริ่ม'),
 
 h('สถานการณ์'),p('NVC Company ไม่อยากให้สาย Switch เส้นเดียวขาดแล้วทั้งชั้นใช้งานไม่ได้ จึงต่อสายสำรองเป็นวง แต่การต่อเป็นวงโดยไม่มี STP ทำให้เกิด Broadcast Storm และเครือข่ายล่มภายในไม่กี่วินาที'),
-h('แผนผัง (สร้างไฟล์ใหม่ Lab6)'),f('            SW1 (Root)\n      Gig0/1 /      \\ Gig0/2\n     Gig0/1 /        \\ Gig0/1\n        SW2 ──────── SW3\n         │  Gig0/2-Gig0/2 │\n        PC1            PC2'),
+h('แผนผัง (สร้างไฟล์ใหม่ Lab6)'),a('lab6Topo'),
 t(['อุปกรณ์','IP Address'],[['PC1 (ต่อ SW2 Fa0/1)','192.168.1.11/24'],['PC2 (ต่อ SW3 Fa0/1)','192.168.1.12/24']]),
 p('วาง Switch 2960 จำนวน 3 ตัว ต่อสายระหว่าง Switch ด้วยพอร์ต Gigabit ตามแผนผัง แล้วตั้งพอร์ตที่ต่อ Switch ทุกพอร์ตเป็น switchport mode trunk สังเกตว่าจะมีจุดสีส้มค้างอยู่ 1 จุด นั่นคือพอร์ตที่ STP ปิดไว้'),
 h('ขั้นที่ 1 ตั้งค่าทุก Switch'),f('spanning-tree mode rapid-pvst\ninterface fastEthernet0/1\n spanning-tree portfast\n spanning-tree bpduguard enable'),
@@ -368,7 +378,7 @@ h('สรุปก่อนเข้า Lab 7'),t(['คำ','จำสั้น 
 {id:'packet-lacp',title:'Lab 7 รวมสายด้วย EtherChannel (LACP)',subtitle:'Link Aggregation เพิ่มแบนด์วิดท์และสายสำรอง',phase:'Lab 7',demo:'cliLacp',goal:'รวมพอร์ตหลายพอร์ตเป็น Port-channel ด้วย LACP ตรวจสถานะ และทดสอบว่าสายขาดหนึ่งเส้นแล้วยังใช้งานได้',blocks:[n('บทนี้เน้นลงมือทำ แนวคิดและคำอธิบายอยู่ในบทก่อนหน้า "EtherChannel รวมหลายสายเป็นหนึ่ง" ควรอ่านก่อนเริ่ม'),
 
 h('สถานการณ์'),p('สายระหว่างอาคารใช้งานหนักจนช้า ถ้าต่อสายเพิ่มเฉย ๆ STP จะปิดสายเส้นที่เพิ่มทันที วิธีที่ถูกต้องคือรวมสายหลายเส้นให้เป็นลิงก์เดียวด้วย EtherChannel'),
-h('แผนผัง'),f('SW1 Fa0/23 ═══════ Fa0/23 SW2\nSW1 Fa0/24 ═══════ Fa0/24 SW2\n        รวมเป็น Port-channel 1'),
+h('แผนผัง'),a('lab7Topo'),
 p('ใช้ไฟล์ Lab 2 (SW1 และ SW2) ต่อสายเพิ่ม 2 เส้นที่พอร์ต Fa0/23 และ Fa0/24 ของทั้งสองตัว ก่อนตั้งค่าจะเห็นสายเส้นหนึ่งเป็นสีส้มเพราะ STP ปิดไว้'),
 h('ขั้นที่ 1 ตั้งค่าทั้ง SW1 และ SW2'),f('interface range fastEthernet0/23 - 24\n channel-group 1 mode active\n exit\ninterface port-channel 1\n switchport mode trunk\nend\nwrite memory'),
 h('ขั้นที่ 2 ตรวจสอบ'),t(['คำสั่ง','ผลที่ถูกต้อง'],[['show etherchannel summary','Po1(SU) และพอร์ต Fa0/23(P) Fa0/24(P)'],['show interfaces trunk','เห็น Po1 เป็น trunking'],['show spanning-tree','เห็น Po1 เป็นพอร์ตเดียว ไม่มี Fa0/23 และ Fa0/24 แยก']]),
@@ -393,7 +403,7 @@ h('สรุปก่อนเข้า Lab 8'),t(['คำ','จำสั้น 
 {id:'packet-nat',title:'Lab 8 ออกอินเทอร์เน็ตด้วย NAT และ Port Forward',subtitle:'NAT Overload (PAT), Port Forward และการเทียบกับอุปกรณ์จริง',phase:'Lab 8',demo:'cliNat',goal:'ตั้ง NAT Overload ให้ทุกแผนกออกอินเทอร์เน็ต และทำ Port Forward ให้ภายนอกเข้าถึง Web Server ภายในได้',blocks:[n('บทนี้เน้นลงมือทำ แนวคิดและคำอธิบายอยู่ในบทก่อนหน้า "NAT และ Firewall" ควรอ่านก่อนเริ่ม'),
 
 h('สถานการณ์'),p('บริษัทได้ Public IP จาก ISP มาเพียง 1 หมายเลข แต่มีพนักงานหลายสิบเครื่องที่ต้องใช้อินเทอร์เน็ต และต้องเปิดเว็บไซต์บริษัทที่อยู่ในเครือข่ายภายในให้คนภายนอกเข้าได้'),
-h('แผนผัง (ต่อจากไฟล์ Lab 5)'),f('[VLAN 10,20 + สาขา]─R1 Gig0/2 ─── Gig0/0 ISP Gig0/1 ─── Server 8.8.8.8\n                 203.0.113.2    203.0.113.1    Gig0/2 ─── PC-Outside\n                                               198.51.100.1  198.51.100.10'),
+h('แผนผัง (ต่อจากไฟล์ Lab 5)'),a('lab8Topo'),
 t(['อุปกรณ์','ค่าที่ตั้ง'],[['ISP Gig0/0','203.0.113.1/24'],['ISP Gig0/1','8.8.8.1/24'],['ISP Gig0/2','198.51.100.1/24'],['Server (อินเทอร์เน็ต)','8.8.8.8/24 · Gateway 8.8.8.1'],['PC-Outside','198.51.100.10/24 · Gateway 198.51.100.1'],['Web Server ภายใน (SW1 Fa0/4, VLAN 10)','192.168.10.5/24 · Gateway 192.168.10.1']]),
 p('ISP ไม่มีเส้นทางไปยัง Private IP ใด ๆ เหมือนอินเทอร์เน็ตจริง ก่อนตั้ง NAT ให้ลอง ping 8.8.8.8 จาก PC-A1 จะไม่ได้ เพราะคำตอบกลับไม่ถึง'),
 h('ขั้นที่ 1 ตั้ง ISP'),f('hostname ISP\ninterface gigabitEthernet0/0\n ip address 203.0.113.1 255.255.255.0\n no shutdown\ninterface gigabitEthernet0/1\n ip address 8.8.8.1 255.255.255.0\n no shutdown\ninterface gigabitEthernet0/2\n ip address 198.51.100.1 255.255.255.0\n no shutdown'),
@@ -422,6 +432,7 @@ h('สรุปก่อนเข้า Lab 9'),t(['คำ','จำสั้น 
 {id:'packet-acl',title:'Lab 9 ควบคุมสิทธิ์ด้วย Access Control List',subtitle:'Standard ACL, Extended ACL และการจำกัดการเข้าจัดการระยะไกล',phase:'Lab 9',demo:'cliAcl',goal:'เขียน Standard และ Extended ACL ตามนโยบาย เลือกตำแหน่งและทิศทางที่ถูกต้อง และตรวจผลด้วย show access-lists ได้',blocks:[n('บทนี้เน้นลงมือทำ แนวคิดและคำอธิบายอยู่ในบทก่อนหน้า "ACL กำหนดสิทธิ์การเข้าถึง" ควรอ่านก่อนเริ่ม'),
 
 h('สถานการณ์'),p('ฝ่ายบริหารกำหนดนโยบายความปลอดภัย 3 ข้อ ข้อ 1 แผนกการตลาดห้ามเข้าเครือข่ายบัญชี ข้อ 2 สาขาเปิดเว็บภายใน 192.168.10.5 ได้ แต่ห้ามเข้าเครื่องอื่นในวงบัญชี ข้อ 3 เข้าจัดการ R1 ระยะไกลได้เฉพาะเครื่องในวงบัญชี'),
+h('แผนผังและตำแหน่งที่ติด ACL'),a('lab9Topo'),
 h('ขั้นที่ 1 นโยบายข้อ 1 ด้วย Standard ACL'),f('access-list 5 deny 192.168.20.0 0.0.0.255\naccess-list 5 permit any\ninterface gigabitEthernet0/0.10\n ip access-group 5 out'),
 p('ติดที่ Gig0/0.10 ขาออก ซึ่งใกล้ปลายทาง ถ้าไปติดที่ Gig0/0.20 ขาเข้า การตลาดจะออกอินเทอร์เน็ตไม่ได้ไปด้วย เพราะ Standard ACL ดูได้แค่ต้นทาง'),
 h('ขั้นที่ 2 นโยบายข้อ 2 ด้วย Extended ACL'),f('ip access-list extended BRANCH-IN\n permit tcp 192.168.30.0 0.0.0.255 host 192.168.10.5 eq 80\n deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255\n permit ip any any\n exit\ninterface gigabitEthernet0/1\n ip access-group BRANCH-IN in'),
