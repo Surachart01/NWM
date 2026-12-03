@@ -88,7 +88,7 @@ node --test tests/ipMath.test.mjs
 - `/#pt-packet-vlan` Lab 2 VLAN และ Trunk
 - `/#pt-packet-intervlan` Lab 3 Inter-VLAN แบบ Router-on-a-stick
 - `/#pt-packet-routing` Lab 4 Static Route และ Default Route
-- `/#pt-packet-dhcp` Lab 5 Router รับอินเทอร์เน็ต และ Switch Layer 3 แจก DHCP
+- `/#pt-packet-dhcp` Lab 5 แจก IP สองชั้น: Router แจกให้ Switch Layer 3 และ Switch Layer 3 แจกให้ PC
 - `/#pt-packet-dhcp-ex` แบบฝึกหัดต่อยอด Lab 5
 - `/#pt-packet-stp` Lab 6 STP, PortFast, BPDU Guard, Loop Guard
 - `/#pt-packet-lacp` Lab 7 EtherChannel LACP
