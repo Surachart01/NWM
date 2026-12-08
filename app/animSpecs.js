@@ -206,10 +206,10 @@ steps:[
 {moves:[{from:'MLS',to:'A1',label:'ตอบกลับ',v:10}],hl:['A1','SRV'],subs:{MLS:'Gig0/1 = 192.168.1.10',A1:'192.168.10.11'},table:{name:'m',hl:0},title:'สำเร็จ เปิดเว็บไซต์ได้',text:'MLS1 รู้จักห้องบัญชีอยู่แล้ว (รหัส C) จึงส่งถึง PC-A1 สรุป: R1 แจก IP ให้ MLS1 ส่วน MLS1 แจก IP ให้ PC เป็นคนละวงคนละชั้นกัน และ R1 ต้องมีทางกลับมาหาวงของ PC เสมอ'}
 ]},
 
-lab6Topo:{static:true,title:'แผนผัง Lab 6: Switch 3 ตัวต่อเป็นวง',w:760,h:410,cables:['Switch – Switch: Copper Cross-Over','PC – Switch: Copper Straight-Through'],legend:[['#5b4636','Trunk ระหว่าง Switch'],['#9aa89f','สายต่อ PC · วง 192.168.1.0/24']],
-nodes:[{id:'S1',x:380,y:80,label:'SW1 (Root)',sub:'Root Bridge',w:66},{id:'S2',x:190,y:240,label:'SW2',sub:'',w:58},{id:'S3',x:570,y:240,label:'SW3',sub:'',w:58},{id:'P1',x:190,y:360,label:'PC1',sub:'192.168.1.11'},{id:'P2',x:570,y:360,label:'PC2',sub:'192.168.1.12'}],
+lab6Topo:{static:true,title:'แผนผัง Lab 6: Switch 3 ตัวต่อเป็นวง',w:760,h:410,cables:['Switch – Switch: Copper Cross-Over','PC – Switch: Copper Straight-Through'],legend:[['#5b4636','สายระหว่าง Switch'],['#9aa89f','สายต่อ PC · วง 192.168.1.0/24']],
+nodes:[{id:'S1',x:380,y:80,label:'SW1',sub:'Root (ขั้นที่ 6)',w:66},{id:'S2',x:190,y:240,label:'SW2',sub:'',w:58},{id:'S3',x:570,y:240,label:'SW3',sub:'',w:58},{id:'P1',x:190,y:360,label:'PC1',sub:'192.168.1.11'},{id:'P2',x:570,y:360,label:'PC2',sub:'192.168.1.12'}],
 links:[['S1','S2','SW1 Gig0/1 – SW2 Gig0/1','trunk'],['S1','S3','SW1 Gig0/2 – SW3 Gig0/1','trunk'],['S2','S3','Gig0/2 – Gig0/2','trunk'],['S2','P1','Fa0/1'],['S3','P2','Fa0/1']],
-steps:[{title:'แผนผัง Lab 6',text:'',notes:[{x:380,y:205,text:'สายเส้นนี้ทำให้เกิดวง'},{x:380,y:325,text:'STP ปิดพอร์ตฝั่งหนึ่งของสาย SW2 – SW3'},{x:380,y:349,text:'(จุดสีส้มที่ค้างอยู่ใน Packet Tracer)'}]}]},
+steps:[{title:'แผนผัง Lab 6',text:'',notes:[{x:380,y:205,text:'สายเส้นนี้ทำให้เกิดวง'},{x:380,y:325,text:'เมื่อ SW1 เป็น Root: STP ปิดพอร์ตฝั่งหนึ่งของสาย SW2 – SW3'},{x:380,y:349,text:'(จุดสีส้มที่ค้างอยู่ใน Packet Tracer)'}]}]},
 
 lab7Topo:{static:true,title:'แผนผัง Lab 7: เพิ่มสาย 2 เส้นระหว่าง SW1 และ SW2',w:760,h:380,cables:['Switch – Switch: Copper Cross-Over (ทุกเส้นระหว่าง SW1 และ SW2)','PC – Switch: Copper Straight-Through'],legend:[[vlanColor[10],'VLAN 10 · บัญชี'],[vlanColor[20],'VLAN 20 · การตลาด'],['#5b4636','Trunk Gig0/1 (เดิมจาก Lab 2)'],[vlanColor.po,'สายใหม่ Fa0/23 และ Fa0/24 = Port-channel 1']],
 nodes:[{id:'A1',x:90,y:110,label:'PC-A1',sub:'192.168.10.11',v:10},{id:'M1',x:90,y:300,label:'PC-M1',sub:'192.168.20.11',v:20},{id:'S1',x:290,y:205,label:'SW1',sub:'อาคาร 1',w:58},{id:'S2',x:470,y:205,label:'SW2',sub:'อาคาร 2',w:58},{id:'A2',x:670,y:110,label:'PC-A2',sub:'192.168.10.12',v:10},{id:'M2',x:670,y:300,label:'PC-M2',sub:'192.168.20.12',v:20}],
@@ -278,7 +278,7 @@ steps:[
 {moves:[{from:'R1',to:'S1',label:'A: Ack'}],hl:['R1'],title:'A – Acknowledge',text:'R1 ยืนยันการใช้ IP'},
 {moves:[{from:'S1',to:'PC',label:'Ack'}],hl:['PC'],subs:{PC:'192.168.10.11 · GW .1'},title:'ได้ IP ถูกต้อง',text:'PC-A1 ได้ IP, Gateway และ DNS ที่ถูกต้องจาก R1 ถ้าไม่เปิด DHCP Snooping อาจได้ค่าจาก Server ปลอมแทนและใช้งานไม่ได้'}
 ]},
-stp:{title:'ทำไมต้องมี STP: Broadcast Storm และการปิดพอร์ตตัดวง',w:760,h:410,legend:[['#5b4636','Trunk ระหว่าง Switch'],['#e8a33d','พอร์ตที่ STP ปิด (BLK)']],
+stp:{title:'ทำไมต้องมี STP: Broadcast Storm และการปิดพอร์ตตัดวง',w:760,h:410,legend:[['#5b4636','สายระหว่าง Switch'],['#e8a33d','พอร์ตที่ STP ปิด (BLK)']],
 nodes:[{id:'S1',x:380,y:75,label:'SW1',sub:'Core',w:60},{id:'S2',x:170,y:235,label:'SW2',sub:'',w:60},{id:'S3',x:590,y:235,label:'SW3',sub:'',w:60},{id:'P1',x:170,y:360,label:'PC1',sub:'',w:54},{id:'P2',x:590,y:360,label:'PC2',sub:'',w:54}],
 links:[['S1','S2','Gig0/1','trunk'],['S1','S3','Gig0/2','trunk'],['S2','S3','Gig0/2','trunk'],['P1','S2','Fa0/1'],['P2','S3','Fa0/1']],
 steps:[
@@ -287,13 +287,13 @@ steps:[
 {moves:[{from:'S2',to:'S1',label:'Broadcast',bad:true},{from:'S2',to:'S3',label:'Broadcast',bad:true}],hl:['S2'],title:'Switch ส่ง Broadcast ออกทุกพอร์ต',text:'SW2 ส่งต่อไปทั้ง SW1 และ SW3'},
 {moves:[{from:'S1',to:'S3',label:'Broadcast',bad:true},{from:'S3',to:'S1',label:'Broadcast',bad:true}],notes:[{x:380,y:205,text:'วนซ้ำไม่รู้จบ',bad:true}],hl:['S1','S3'],title:'เริ่มวน',text:'SW1 และ SW3 ต่างก็ส่งต่อให้กันอีก เฟรมเดิมวนกลับมาที่ SW2'},
 {moves:[{from:'S1',to:'S2',label:'Broadcast',bad:true},{from:'S3',to:'S2',label:'Broadcast',bad:true}],notes:[{x:380,y:205,text:'Broadcast Storm',bad:true}],hl:['S1','S2','S3'],title:'Broadcast Storm',text:'Ethernet ไม่มีตัวนับอายุแบบ TTL เฟรมจึงวนและเพิ่มจำนวนเรื่อย ๆ จน Switch และทุกเครื่องทำงานไม่ไหว เครือข่ายล่มทั้งระบบภายในไม่กี่วินาที'},
-{moves:[{from:'S1',to:'S2',label:'BPDU'},{from:'S1',to:'S3',label:'BPDU'}],subs:{S1:'Root Bridge'},hl:['S1'],title:'เปิด STP: เลือก Root Bridge',text:'Switch แลกข้อความ BPDU กัน ตัวที่มี Bridge ID ต่ำสุดเป็น Root Bridge (Bridge ID = Priority + MAC) เราบังคับให้ SW1 เป็น Root ด้วยคำสั่ง spanning-tree vlan 1,10,20 root primary'},
-{block:[{link:2,at:'S3'}],subs:{S1:'Root Bridge'},hl:['S3'],title:'ปิดหนึ่งพอร์ตเพื่อตัดวง',text:'พอร์ตที่ไปหา Root ได้ใกล้ที่สุดเป็น Root Port พอร์ตที่ส่งออกในแต่ละสายเป็น Designated Port และมีหนึ่งพอร์ตถูกปิดเป็น Alternate (BLK) วงจึงขาด ในภาพสมมติว่า SW3 เป็นฝั่งที่ถูกปิด เครื่องจริงดูได้ด้วย show spanning-tree'},
+{moves:[{from:'S1',to:'S2',label:'BPDU'},{from:'S1',to:'S3',label:'BPDU'}],subs:{S1:'Root Bridge'},hl:['S1'],title:'เปิด STP: เลือก Root Bridge',text:'Switch ส่งข้อความ BPDU หากันเพื่อเลือกศูนย์กลาง ตัวที่มี Bridge ID ต่ำที่สุดได้เป็น Root Bridge (Bridge ID = Priority + MAC Address) ในภาพนี้ผู้ดูแลกำหนดให้ SW1 เป็น Root ด้วยคำสั่ง spanning-tree vlan 1 root primary'},
+{block:[{link:2,at:'S3'}],subs:{S1:'Root Bridge'},hl:['S3'],title:'ปิดหนึ่งพอร์ตเพื่อตัดวง',text:'SW2 และ SW3 ต่างเลือกสายที่ตรงไปหา SW1 เป็นทางหลัก สาย SW2–SW3 จึงไม่จำเป็น STP ปิดพอร์ตฝั่งหนึ่งของสายนี้ (BLK) วงจึงขาด ในภาพสมมติว่าเป็นฝั่ง SW3 เครื่องจริงตรวจสอบได้ด้วย show spanning-tree'},
 {moves:[{from:'P1',to:'S2',label:'Broadcast'}],block:[{link:2,at:'S3'}],subs:{S1:'Root Bridge'},hl:['P1'],title:'ส่ง Broadcast อีกครั้ง',text:'PC1 ส่ง Broadcast แบบเดิม'},
 {moves:[{from:'S2',to:'S1',label:'Broadcast'},{from:'S2',to:'S3',label:'Broadcast'}],drops:[{at:'S3',label:'พอร์ต BLK ไม่รับ',dx:-150,dy:-62}],block:[{link:2,at:'S3'}],subs:{S1:'Root Bridge'},hl:['S2'],title:'พอร์ต BLK ไม่รับและไม่ส่ง',text:'เฟรมที่เข้าทางพอร์ต BLK ถูกทิ้ง วงจึงไม่เกิด'},
 {moves:[{from:'S1',to:'S3',label:'Broadcast'}],block:[{link:2,at:'S3'}],subs:{S1:'Root Bridge'},hl:['S1'],title:'ไปถึง SW3 ทางเดียว',text:'SW3 ได้รับผ่าน SW1 เพียงทางเดียว'},
 {moves:[{from:'S3',to:'P2',label:'Broadcast'}],block:[{link:2,at:'S3'}],subs:{S1:'Root Bridge'},hl:['P2'],title:'ทุกเครื่องได้รับครั้งเดียว',text:'Broadcast ถึงทุกเครื่องเพียงครั้งเดียว ไม่วน'},
-{down:[0],subs:{S1:'Root Bridge'},hl:['S2','S3'],title:'สาย SW1–SW2 ขาด',text:'STP ตรวจพบว่าโครงสร้างเปลี่ยน พอร์ตที่เคย BLK บน SW3 เปลี่ยนเป็น Forwarding อัตโนมัติ เมื่อใช้ Rapid PVST+ ใช้เวลาเพียงไม่กี่วินาที'},
+{down:[0],subs:{S1:'Root Bridge'},hl:['S2','S3'],title:'สาย SW1–SW2 ขาด',text:'Switch รู้จาก BPDU ว่าเส้นทางเปลี่ยน พอร์ตที่เคย BLK บน SW3 จึงเปิดใช้งาน (FWD) เองโดยอัตโนมัติ ค่าเริ่มต้นใช้เวลาประมาณ 30–50 วินาที ถ้าใช้ Rapid PVST+ ใช้เวลาเพียงไม่กี่วินาที'},
 {moves:[{from:'S2',to:'S3',label:'ping'}],down:[0],subs:{S1:'Root Bridge'},hl:['S2'],title:'ใช้เส้นทางสำรอง',text:'ข้อมูลจาก PC1 วิ่งผ่านสาย SW2–SW3 ที่เคยถูกปิด'},
 {moves:[{from:'S3',to:'P2',label:'ping'}],down:[0],subs:{S1:'Root Bridge'},hl:['P1','P2'],title:'เครือข่ายยังใช้งานได้',text:'นี่คือประโยชน์ของ STP: มีสายสำรองได้โดยไม่เกิดวง และสลับไปใช้สายสำรองเองเมื่อสายหลักขาด'}
 ]},
