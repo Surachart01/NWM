@@ -2,7 +2,7 @@
 import {useState,useEffect} from 'react';
 import {ArrowLeft,ArrowRight,Play,Pause,RotateCcw,Film} from 'lucide-react';
 import {animSpecs,vlanColor} from './animSpecs';
-import {Explain} from './IPGlossary';
+import {Explain,HeadCell,BodyCell} from './IPGlossary';
 
 const PKT_Y=-50;
 function Packet({label,tag,v,bad}){
@@ -49,7 +49,7 @@ export default function TopoAnim({spec}){
       </svg>
     </div>
     {!S.static&&<><div className="ip-explanation" aria-live="polite"><strong>{String(step+1).padStart(2,'0')} · <Explain>{cur.title}</Explain></strong><p><Explain>{cur.text}</Explain></p></div>
-    {table&&<div className="topo-table"><span>{table.title}</span><div className="table-wrap"><table><thead><tr>{table.headers.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{table.rows.map((r,i)=><tr key={i} className={cur.table.hl===i?'topo-row-hl':''}>{r.map((c,j)=><td key={j}>{c}</td>)}</tr>)}</tbody></table></div></div>}
+    {table&&<div className="topo-table"><span>{table.title}</span><div className="table-wrap"><table><thead><tr>{table.headers.map(h=><th key={h} scope="col"><HeadCell>{h}</HeadCell></th>)}</tr></thead><tbody>{table.rows.map((r,i)=><tr key={i} className={cur.table.hl===i?'topo-row-hl':''}>{r.map((c,j)=><td key={j}><BodyCell header={table.headers[j]}>{c}</BodyCell></td>)}</tr>)}</tbody></table></div></div>}
     <div className="ip-controls">
       <button className="primary-button" onClick={()=>{if(step===max)setStep(0);setPlaying(!playing)}}>{playing?<Pause size={17}/>:<Play size={17}/>} {playing?'หยุดชั่วคราว':'เล่นอนิเมชัน'}</button>
       <button className="icon-button" aria-label="ขั้นก่อนหน้า" disabled={step===0} onClick={()=>{setPlaying(false);setStep(s=>s-1)}}><ArrowLeft size={18}/></button>
