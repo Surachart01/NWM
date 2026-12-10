@@ -90,9 +90,10 @@ node --test tests/ipMath.test.mjs
 - `/#pt-packet-routing` Lab 4 Static Route และ Default Route
 - `/#pt-packet-dhcp` Lab 5 แจก IP สองชั้น: Router แจกให้ Switch Layer 3 และ Switch Layer 3 แจกให้ PC
 - `/#pt-packet-dhcp-ex` แบบฝึกหัดต่อยอด Lab 5
-- `/#pt-packet-stp` Lab 6 STP, PortFast, BPDU Guard, Loop Guard
+- `/#pt-packet-stp` Lab 6 กันวงด้วย STP
 - `/#pt-packet-lacp` Lab 7 EtherChannel LACP
-- `/#pt-packet-nat` Lab 8 NAT Overload และ Port Forward
+- `/#pt-packet-stp-ex` แบบฝึกหัด STP และ EtherChannel
+- `/#pt-packet-nat` Lab 8 ออกอินเทอร์เน็ตด้วย NAT
 - `/#pt-packet-acl` Lab 9 Standard / Extended ACL และ access-class
 - `/#pt-packet-midterm` ทบทวนก่อนสอบกลางภาค
 
