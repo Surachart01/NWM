@@ -98,21 +98,18 @@ cliLacp:{title:'รวม Fa0/23–24 เป็น Port-channel 1 ด้วย L
 {p:'SW1(config-if)#',c:'end',m:P,n:'กลับสู่โหมด #'},
 {p:'SW1#',c:'show etherchannel summary',o:'Flags:  D - down        P - in port-channel\n        S - Layer2      U - in use\n...\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+------------------------\n1      Po1(SU)           LACP   Fa0/23(P) Fa0/24(P)',m:P,n:'ผลที่ถูกต้องคือ Po1(SU) และทุกพอร์ตมี (P) ถ้าเห็น (SD) หรือ (I) แปลว่าอีกฝั่งยังไม่ได้ตั้งหรือค่าตั้งไม่ตรงกัน'}
 ]},
-cliNat:{title:'ตั้ง NAT Overload และ Port Forward บน R1',device:'R1 · แท็บ CLI',steps:[
-{p:'R1(config)#',c:'interface gigabitEthernet0/2',m:I,n:'พอร์ตที่ต่อกับ ISP'},
-{p:'R1(config-if)#',c:'ip address 203.0.113.2 255.255.255.0',m:I,n:'Public IP ที่ ISP ให้มา (ในบทเรียนใช้ช่วง 203.0.113.0 ซึ่งสงวนไว้สำหรับตัวอย่าง)'},
-{p:'R1(config-if)#',c:'ip nat outside',m:I,n:'บอกว่าพอร์ตนี้เป็นฝั่งนอก'},
-{p:'R1(config-if)#',c:'no shutdown',m:I,n:'เปิดพอร์ต'},
-{p:'R1(config-if)#',c:'interface gigabitEthernet0/0.10',m:'Subinterface Configuration  ( (config-subif)# )',n:'พอร์ตย่อยของ VLAN 10'},
-{p:'R1(config-subif)#',c:'ip nat inside',m:'Subinterface Configuration  ( (config-subif)# )',n:'บอกว่าเป็นฝั่งใน ทำแบบเดียวกันกับ Gig0/0.20 และ Gig0/1 ที่ไปสาขา'},
-{p:'R1(config-subif)#',c:'exit',m:G,n:'กลับสู่โหมดแก้ไขค่า'},
-{p:'R1(config)#',c:'access-list 1 permit 192.168.10.0 0.0.0.255',m:G,n:'ระบุว่าวงไหนได้ออกอินเทอร์เน็ต 0.0.0.255 คือ Wildcard Mask (กลับด้านของ Subnet Mask) แปลว่า 3 Octet แรกต้องตรง Octet สุดท้ายเป็นอะไรก็ได้'},
-{p:'R1(config)#',c:'access-list 1 permit 192.168.20.0 0.0.0.255',m:G,n:'เพิ่มวงของการตลาด และเพิ่ม 192.168.30.0 ของสาขาแบบเดียวกัน'},
-{p:'R1(config)#',c:'ip nat inside source list 1 interface gigabitEthernet0/2 overload',m:G,n:'หัวใจของ NAT: ต้นทางที่ตรง list 1 ให้เปลี่ยนเป็น IP ของ Gig0/2 คำว่า overload คือให้หลายเครื่องใช้ IP เดียวร่วมกันโดยแยกด้วยหมายเลขพอร์ต (PAT)'},
-{p:'R1(config)#',c:'ip route 0.0.0.0 0.0.0.0 203.0.113.1',m:G,n:'Default Route ไปหา ISP ทุกวงที่ไม่รู้จักให้ส่งออกอินเทอร์เน็ต'},
-{p:'R1(config)#',c:'ip nat inside source static tcp 192.168.10.5 80 203.0.113.2 80',m:G,n:'Port Forward: ใครเข้ามาที่ 203.0.113.2 พอร์ต 80 ให้ส่งต่อไปที่ Web Server ภายใน 192.168.10.5 พอร์ต 80'},
+cliNat:{title:'เปิด NAT และ Port Forward บน R1',device:'R1 · แท็บ CLI',steps:[
+{p:'R1#',c:'configure terminal',m:G,n:'เข้าโหมดแก้ไขค่า'},
+{p:'R1(config)#',c:'interface gigabitEthernet0/0',m:I,n:'เลือกขาที่หันเข้าบริษัท (192.168.10.1)'},
+{p:'R1(config-if)#',c:'ip nat inside',m:I,n:'บอก R1 ว่าขานี้คือฝั่งใน (inside)'},
+{p:'R1(config-if)#',c:'interface gigabitEthernet0/1',m:I,n:'เลือกขาที่หันออกอินเทอร์เน็ต (203.0.113.2)'},
+{p:'R1(config-if)#',c:'ip nat outside',m:I,n:'บอก R1 ว่าขานี้คือฝั่งนอก (outside)'},
+{p:'R1(config-if)#',c:'exit',m:G,n:'กลับสู่โหมดแก้ไขค่า'},
+{p:'R1(config)#',c:'access-list 1 permit 192.168.10.0 0.0.0.255',m:G,n:'รายชื่อเครื่องที่อนุญาตให้ออกอินเทอร์เน็ต คือทุกเครื่องในวง 192.168.10.0'},
+{p:'R1(config)#',c:'ip nat inside source list 1 interface gigabitEthernet0/1 overload',m:G,n:'เครื่องในรายชื่อ เมื่อออกอินเทอร์เน็ตให้เปลี่ยน IP เป็น IP ของขา Gig0/1 (203.0.113.2) คำว่า overload คือให้ทุกเครื่องใช้ IP นี้ร่วมกัน'},
+{p:'R1(config)#',c:'ip nat inside source static tcp 192.168.10.5 80 203.0.113.2 80',m:G,n:'Port Forward: คนภายนอกที่เข้ามาที่ 203.0.113.2 พอร์ต 80 ให้ส่งต่อไปที่ WEB-IN 192.168.10.5 พอร์ต 80'},
 {p:'R1(config)#',c:'end',m:P,n:'กลับสู่โหมด #'},
-{p:'R1#',c:'show ip nat translations',o:'Pro  Inside global      Inside local       Outside local      Outside global\ntcp 203.0.113.2:1025   192.168.10.11:1025 8.8.8.8:80         8.8.8.8:80\ntcp 203.0.113.2:80     192.168.10.5:80    ---                ---',m:P,n:'หลังเครื่องในเปิดเว็บ จะเห็นคู่การแปล IP บรรทัดแรกคือ PAT บรรทัดที่สองคือ Port Forward ตัวเลขพอร์ตในเครื่องจริงจะต่างจากตัวอย่าง'}
+{p:'R1#',c:'show ip nat translations',o:'Pro  Inside global      Inside local       Outside local      Outside global\ntcp 203.0.113.2:80     192.168.10.5:80    ---                ---\ntcp 203.0.113.2:1025   192.168.10.11:1025 8.8.8.8:80         8.8.8.8:80\ntcp 203.0.113.2:1026   192.168.10.12:1025 8.8.8.8:80         8.8.8.8:80',m:P,n:'Inside local คือ IP จริงของเครื่องภายใน Inside global คือ IP ที่ภายนอกเห็น PC1 และ PC2 ใช้ 203.0.113.2 เหมือนกันแต่หมายเลขพอร์ตต่างกัน บรรทัดแรกคือ Port Forward ตัวเลขพอร์ตในเครื่องจริงจะต่างจากตัวอย่าง'}
 ]},
 cliAcl:{title:'เขียนและติดตั้ง ACL 3 แบบบน R1',device:'R1 · แท็บ CLI',steps:[
 {p:'R1(config)#',c:'access-list 5 deny 192.168.20.0 0.0.0.255',m:G,n:'Standard ACL หมายเลข 5 (1–99) ตรวจได้แค่ IP ต้นทาง บรรทัดนี้ห้ามวงการตลาด'},

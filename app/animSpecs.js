@@ -216,10 +216,10 @@ nodes:[{id:'P1',x:100,y:185,label:'PC1',sub:'192.168.1.11'},{id:'S1',x:285,y:185
 links:[['S1','S2','Fa0/23 – Fa0/23','po',-22],['S1','S2','Fa0/24 – Fa0/24','po',22],['P1','S1','Fa0/1'],['S2','P2','Fa0/1']],
 steps:[{title:'แผนผัง Lab 7',text:'',notes:[{x:380,y:65,text:'ก่อนรวมสาย: STP ปิด 1 เส้น (มีจุดสีส้มค้าง 1 จุด)'},{x:380,y:305,text:'หลังรวมด้วย LACP: เป็น Port-channel 1 (Po1) สีเขียวทั้ง 2 เส้น'}]}]},
 
-lab8Topo:{static:true,title:'แผนผัง Lab 8: ออกอินเทอร์เน็ตผ่าน ISP',w:860,h:400,cables:['PC และ Server – Switch: Copper Straight-Through','Switch – Router: Copper Straight-Through','Router – Router (R1 กับ ISP): Copper Cross-Over','Router – PC หรือ Server ที่ต่อตรง (ฝั่ง ISP): Copper Cross-Over'],legend:[[vlanColor[10],'VLAN 10'],[vlanColor[20],'VLAN 20'],['#5b4636','Trunk'],['#9aa89f','สายทั่วไป']],
-nodes:[{id:'LAN',x:95,y:110,label:'PC ทุกแผนก',sub:'Private IP 192.168.x.x',w:80,v:20},{id:'WEB',x:95,y:300,label:'Web Server ภายใน',sub:'192.168.10.5 · SW1 Fa0/4',w:80,v:10},{id:'S1',x:255,y:205,label:'SW1',sub:'',w:46},{id:'R1',x:420,y:205,label:'R1 (NAT)',sub:'Gig0/2 = 203.0.113.2',w:80},{id:'ISP',x:640,y:205,label:'ISP',sub:'Gig0/0 = 203.0.113.1',w:78},{id:'SRV',x:780,y:85,label:'Server',sub:'8.8.8.8',w:64},{id:'PCO',x:780,y:330,label:'PC-Outside',sub:'198.51.100.10',w:64}],
-links:[['LAN','S1',''],['WEB','S1','',10],['S1','R1','Trunk','trunk'],['R1','ISP','วง 203.0.113.0/24'],['ISP','SRV','Gig0/1 · 8.8.8.1'],['ISP','PCO','Gig0/2 · 198.51.100.1']],
-steps:[{title:'แผนผัง Lab 8',text:'',notes:[{x:230,y:40,text:'ภายในบริษัท (inside)'},{x:690,y:40,text:'อินเทอร์เน็ต (outside)'},{x:420,y:280,text:'ip nat inside: พอร์ตฝั่ง LAN'},{x:420,y:304,text:'ip nat outside: Gig0/2'},{x:255,y:370,text:'R2 และสาขาจาก Lab 4 ส่งข้อมูลผ่าน R1 เช่นกัน'}]}]},
+lab8Topo:{static:true,title:'แผนผัง Lab 8: บริษัทออกอินเทอร์เน็ตผ่าน ISP',w:900,h:440,cables:['Router – Router (R1 กับ ISP): Copper Cross-Over','อุปกรณ์อื่นทั้งหมด: Copper Straight-Through'],legend:[['#9aa89f','สายทั่วไป']],
+nodes:[{id:'P1',x:80,y:110,label:'PC1',sub:'192.168.10.11'},{id:'P2',x:80,y:200,label:'PC2',sub:'192.168.10.12'},{id:'WEB',x:80,y:340,label:'WEB-IN',sub:'192.168.10.5',w:70},{id:'S1',x:245,y:220,label:'SW1',sub:'2960',w:56},{id:'R1',x:420,y:220,label:'R1',sub:'Router บริษัท',w:84},{id:'ISP',x:592,y:220,label:'ISP',sub:'Router ผู้ให้บริการ',w:96},{id:'S2',x:748,y:220,label:'SW2',sub:'2960',w:56},{id:'SRV',x:805,y:110,label:'NET-SERVER',sub:'8.8.8.8',w:84},{id:'PCO',x:805,y:330,label:'PC-OUT',sub:'8.8.8.20'}],
+links:[['P1','S1','Fa0/1'],['P2','S1','Fa0/2'],['WEB','S1','Fa0/3'],['S1','R1','Gig0/1 – Gig0/0'],['R1','ISP','Gig0/1 – Gig0/0'],['ISP','S2','Gig0/1 – Gig0/1'],['S2','SRV','Fa0/1'],['S2','PCO','Fa0/2']],
+steps:[{title:'แผนผัง Lab 8',text:'',notes:[{x:200,y:40,text:'ภายในบริษัท (inside) · วง 192.168.10.0/24'},{x:720,y:40,text:'อินเทอร์เน็ตจำลอง (outside) · วง 8.8.8.0/24'},{x:506,y:180,text:'สาย Cross-Over'},{x:506,y:290,text:'วง 203.0.113.0/24'},{x:420,y:370,text:'R1 Gig0/0 = 192.168.10.1 (inside)'},{x:420,y:394,text:'R1 Gig0/1 = 203.0.113.2 (outside)'},{x:660,y:370,text:'ISP Gig0/0 = 203.0.113.1'},{x:660,y:394,text:'ISP Gig0/1 = 8.8.8.1'}]}]},
 
 lab9Topo:{static:true,title:'แผนผัง Lab 9: ตำแหน่งที่ติด ACL บน R1',w:760,h:400,legend:[[vlanColor[10],'VLAN 10 · บัญชี'],[vlanColor[20],'VLAN 20 · การตลาด'],['#9aa89f','สาขาและอินเทอร์เน็ต']],
 nodes:[{id:'ACC',x:120,y:95,label:'VLAN 10 · บัญชี',sub:'Web 192.168.10.5',w:92,v:10},{id:'MKT',x:120,y:305,label:'VLAN 20 · การตลาด',sub:'192.168.20.0/24',w:92,v:20},{id:'R1',x:380,y:200,label:'R1',sub:'ติด ACL ทั้ง 3 ข้อ',w:72},{id:'BR',x:640,y:305,label:'R2 · สาขา',sub:'192.168.30.0/24',w:86},{id:'NET',x:640,y:95,label:'อินเทอร์เน็ต',sub:'8.8.8.8',w:86}],
@@ -311,18 +311,18 @@ steps:[
 ]},
 
 nat:{title:'NAT Overload (PAT): หลายเครื่องใช้ Public IP เดียว',w:760,h:250,
-nodes:[{id:'PC',x:80,y:150,label:'PC-A1',sub:'192.168.10.11',w:70},{id:'R1',x:300,y:150,label:'R1 (NAT)',sub:'inside | outside',w:70},{id:'ISP',x:510,y:150,label:'ISP',sub:'อินเทอร์เน็ต',w:60},{id:'SV',x:690,y:150,label:'Server',sub:'8.8.8.8',w:62}],
+nodes:[{id:'PC',x:80,y:150,label:'PC1',sub:'192.168.10.11',w:70},{id:'R1',x:300,y:150,label:'R1 (NAT)',sub:'inside | outside',w:70},{id:'ISP',x:510,y:150,label:'ISP',sub:'อินเทอร์เน็ต',w:60},{id:'SV',x:690,y:150,label:'Server',sub:'8.8.8.8',w:62}],
 links:[['PC','R1','inside'],['R1','ISP','outside · 203.0.113.2'],['ISP','SV','']],
 tables:{
 none:{title:'ตาราง NAT บน R1 (show ip nat translations)',headers:['Inside local (ภายใน)','Inside global (ที่ภายนอกเห็น)','ปลายทาง'],rows:[['–','–','–']]},
 one:{title:'ตาราง NAT บน R1 (show ip nat translations)',headers:['Inside local (ภายใน)','Inside global (ที่ภายนอกเห็น)','ปลายทาง'],rows:[['192.168.10.11:1025','203.0.113.2:1025','8.8.8.8:80']]}},
 steps:[
 {title:'Private IP ใช้บนอินเทอร์เน็ตไม่ได้',text:'192.168.x.x เป็น Private IP ทุกบริษัทใช้ซ้ำกันได้ อินเทอร์เน็ตจึงไม่มีเส้นทางกลับมาหา IP กลุ่มนี้ ดูก่อนว่าถ้าไม่มี NAT จะเกิดอะไรขึ้น'},
-{moves:[{from:'PC',to:'R1',label:'จาก 192.168.10.11'}],hl:['PC'],title:'ยังไม่เปิด NAT',text:'PC-A1 เปิดเว็บ 8.8.8.8 ส่งออกไปที่ Gateway'},
+{moves:[{from:'PC',to:'R1',label:'จาก 192.168.10.11'}],hl:['PC'],title:'ยังไม่เปิด NAT',text:'PC1 เปิดเว็บ 8.8.8.8 ส่งออกไปที่ Gateway'},
 {moves:[{from:'R1',to:'ISP',label:'จาก 192.168.10.11'}],hl:['R1'],title:'R1 ส่งออกตาม Default Route',text:'ข้อมูลยังมี IP ต้นทางเป็น Private IP'},
 {moves:[{from:'ISP',to:'SV',label:'จาก 192.168.10.11'}],hl:['SV'],title:'ขาไปถึง Server',text:'Server ได้รับ และต้องตอบกลับไปที่ 192.168.10.11'},
 {moves:[{from:'SV',to:'ISP',label:'ถึง 192.168.10.11'}],drops:[{at:'ISP',label:'ไม่มีเส้นทางไป Private IP'}],hl:['ISP'],title:'ขากลับไปไม่ถึง',text:'ISP ไม่รู้ว่า 192.168.10.11 อยู่ที่ไหน จึงทิ้งข้อมูล ผู้ใช้เปิดเว็บไม่ได้'},
-{at:'R1',atLabel:'NAT',table:{name:'none'},hl:['R1'],title:'เปิด NAT Overload บน R1',text:'กำหนดพอร์ตฝั่งใน (ip nat inside) ฝั่งนอก (ip nat outside) และสั่ง ip nat inside source list 1 interface gigabitEthernet0/2 overload'},
+{at:'R1',atLabel:'NAT',table:{name:'none'},hl:['R1'],title:'เปิด NAT Overload บน R1',text:'กำหนดพอร์ตฝั่งใน (ip nat inside) ฝั่งนอก (ip nat outside) และสั่ง ip nat inside source list 1 interface gigabitEthernet0/1 overload'},
 {moves:[{from:'PC',to:'R1',label:'จาก 192.168.10.11:1025'}],table:{name:'none'},hl:['PC'],title:'ส่งใหม่อีกครั้ง',text:'เครื่องต้นทางใช้พอร์ตต้นทางชั่วคราว เช่น 1025'},
 {moves:[{from:'R1',to:'ISP',label:'จาก 203.0.113.2:1025'}],table:{name:'one',hl:0},hl:['R1'],title:'R1 เปลี่ยน IP ต้นทาง',text:'R1 เปลี่ยน IP ต้นทางเป็น IP ของพอร์ต outside และจดลงตาราง NAT หมายเลขพอร์ตใช้แยกว่าเป็นของเครื่องใด เครื่องในหลายร้อยเครื่องจึงใช้ Public IP เดียวร่วมกันได้'},
 {moves:[{from:'ISP',to:'SV',label:'จาก 203.0.113.2:1025'}],table:{name:'one',hl:0},hl:['SV'],title:'Server เห็นแต่ Public IP',text:'Server ไม่รู้เลยว่าเครื่องจริงคือ 192.168.10.11'},
