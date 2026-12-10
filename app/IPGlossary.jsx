@@ -58,10 +58,51 @@ const terms={
 'PC':'Personal Computer: เครื่องคอมพิวเตอร์ส่วนบุคคล',
 'Server':'เครื่องแม่ข่าย: อุปกรณ์ให้บริการแก่เครื่องอื่นในเครือข่าย',
 'Printer':'เครื่องพิมพ์',
-'Management IP':'ที่อยู่ IP สำหรับเข้าบริหารจัดการอุปกรณ์เครือข่าย'
+'Management IP':'ที่อยู่ IP สำหรับเข้าบริหารจัดการอุปกรณ์เครือข่าย',
+'DHCP':'Dynamic Host Configuration Protocol: โพรโทคอลแจก IP Address, Subnet Mask, Default Gateway และ DNS ให้เครื่องโดยอัตโนมัติ',
+'DORA':'Discover, Offer, Request, Acknowledge: 4 ขั้นของการขอ IP จาก DHCP คือ ขอ → เสนอ → ตอบรับ → ยืนยัน',
+'APIPA':'Automatic Private IP Addressing: IP ที่ Windows ตั้งให้ตัวเอง (169.254.x.x) เมื่อหา DHCP Server ไม่พบ',
+'DNS':'Domain Name System: ระบบแปลงชื่อเว็บไซต์ เช่น www.nvc.com เป็น IP Address',
+'MAC':'Media Access Control: ใช้ในคำว่า MAC Address คือหมายเลขประจำอุปกรณ์ที่กำหนดมาจากโรงงาน',
+'ARP':'Address Resolution Protocol: โพรโทคอลที่ถามหา MAC Address จาก IP Address ที่รู้อยู่แล้ว',
+'ICMP':'Internet Control Message Protocol: โพรโทคอลส่งข้อความตรวจสอบและแจ้งข้อผิดพลาด คำสั่ง ping ใช้โพรโทคอลนี้',
+'TTL':'Time To Live: ตัวนับอายุของข้อมูล ลดลง 1 ทุกครั้งที่ผ่าน Router เมื่อเหลือ 0 ข้อมูลจะถูกทิ้ง',
+'TCP':'Transmission Control Protocol: โพรโทคอลส่งข้อมูลแบบตรวจสอบว่าถึงปลายทางครบถ้วน เช่น การเปิดเว็บไซต์',
+'HTTP':'HyperText Transfer Protocol: โพรโทคอลสำหรับเปิดหน้าเว็บ ใช้พอร์ต 80',
+'SSH':'Secure Shell: การเข้าควบคุมอุปกรณ์จากระยะไกลแบบเข้ารหัส ปลอดภัยกว่า Telnet',
+'VTY':'Virtual Teletype: ช่องทางเสมือนสำหรับเข้าควบคุมอุปกรณ์จากระยะไกลผ่าน Telnet หรือ SSH',
+'CLI':'Command Line Interface: หน้าจอสำหรับพิมพ์คำสั่งตั้งค่าอุปกรณ์',
+'IOS':'Internetwork Operating System: ระบบปฏิบัติการของอุปกรณ์ Cisco',
+'CDP':'Cisco Discovery Protocol: โพรโทคอลของ Cisco ที่ใช้ค้นหาอุปกรณ์ Cisco ที่ต่ออยู่ติดกัน',
+'PDU':'Protocol Data Unit: ก้อนข้อมูลที่ส่งในเครือข่าย ใน Packet Tracer แสดงเป็นซองจดหมาย',
+'IEEE':'Institute of Electrical and Electronics Engineers: องค์กรที่กำหนดมาตรฐานเครือข่าย เช่น 802.1Q และ 802.1D',
+'SFP':'Small Form-factor Pluggable: ช่องเสียบโมดูลสำหรับสายไฟเบอร์หรือสายทองแดงบน Switch',
+'SVI':'Switch Virtual Interface: พอร์ตเสมือนของ VLAN บน Switch Layer 3 ใช้เป็น Default Gateway ของ VLAN นั้น',
+'MLS':'Multilayer Switch: Switch Layer 3 ที่ส่งข้อมูลข้ามวงได้ ใน Lab ใช้รุ่น 3560',
+'ISP':'Internet Service Provider: ผู้ให้บริการอินเทอร์เน็ต',
+'NAT':'Network Address Translation: การแปลง Private IP ภายในองค์กรเป็น Public IP เพื่อออกอินเทอร์เน็ต',
+'PAT':'Port Address Translation: NAT แบบให้หลายเครื่องใช้ Public IP เดียวกัน แยกกันด้วยหมายเลขพอร์ต (NAT Overload)',
+'OSPF':'Open Shortest Path First: โพรโทคอลที่ให้ Router แลกเส้นทางกันและเรียนรู้เส้นทางเอง',
+'STP':'Spanning Tree Protocol: โพรโทคอลที่ปิดพอร์ต 1 พอร์ตเพื่อตัดวงระหว่าง Switch และเปิดเองเมื่อสายหลักขาด',
+'BPDU':'Bridge Protocol Data Unit: ข้อความที่ Switch ส่งหากันเพื่อตกลงเรื่อง STP',
+'Bridge ID':'หมายเลขประจำตัวของ Switch ในเรื่อง STP ได้จาก Priority + MAC Address ตัวที่น้อยที่สุดได้เป็น Root Bridge',
+'Root Bridge':'Switch ที่ STP เลือกเป็นหัวหน้าหรือศูนย์กลาง คือตัวที่ Bridge ID น้อยที่สุด',
+'PVST+':'Per-VLAN Spanning Tree Plus: STP ของ Cisco ที่คำนวณแยกแต่ละ VLAN เป็นค่าเริ่มต้นของ Switch Cisco',
+'Rapid PVST+':'Rapid Per-VLAN Spanning Tree Plus: STP แบบเร็วของ Cisco สลับไปใช้สายสำรองได้ในไม่กี่วินาที',
+'BLK':'Blocking: พอร์ตที่ STP ปิดไว้ ไม่รับและไม่ส่งข้อมูลของผู้ใช้ ใน Packet Tracer เห็นเป็นจุดสีส้มค้าง',
+'FWD':'Forwarding: พอร์ตที่เปิด ส่งข้อมูลได้ตามปกติ',
+'Desg':'Designated Port: พอร์ตที่ส่งข้อมูลออกไปยังสายเส้นนั้น สถานะเปิด (FWD)',
+'Altn':'Alternate Port: พอร์ตสำรองที่ STP ปิดไว้ รอเปิดใช้งานเมื่อทางหลักเสีย',
+'EtherChannel':'การรวมสายหลายเส้นระหว่าง Switch คู่เดียวกันให้ทำงานเป็นลิงก์เดียว',
+'Port-channel':'ชื่อของลิงก์ที่รวมจากหลายสายด้วย EtherChannel ตั้งค่าที่นี่จะมีผลกับทุกสายในกลุ่ม',
+'Po1':'Port-channel 1: ลิงก์รวมกลุ่มที่ 1 ที่เกิดจากการรวมสายหลายเส้นเป็นเส้นเดียว',
+'LACP':'Link Aggregation Control Protocol: โพรโทคอลมาตรฐานกลาง (IEEE 802.3ad) ที่ให้ Switch สองฝั่งตกลงกันรวมหลายสายเป็นลิงก์เดียว',
+'PAgP':'Port Aggregation Protocol: โพรโทคอลรวมสายของ Cisco ใช้ได้เฉพาะอุปกรณ์ Cisco',
+'SU':'S = Layer 2 และ U = in use: Port-channel ทำงานปกติ ถ้าเห็น SD แปลว่า Port-channel ยังไม่ทำงาน (D = down)'
 };
 const keys=Object.keys(terms).sort((a,b)=>b.length-a.length);
-const regex=new RegExp('(?<![A-Za-z0-9-])('+keys.join('|')+')(?![A-Za-z0-9-])','gi');
+const esc=k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const regex=new RegExp('(?<![A-Za-z0-9-])('+keys.map(esc).join('|')+')(?![A-Za-z0-9-])','gi');
 function Term({term,tip}){const id=useId(),ref=useRef(null);const [open,setOpen]=useState(false),[pos,setPos]=useState({});const key=keys.find(k=>k.toLowerCase()===term.toLowerCase());function show(){const r=ref.current.getBoundingClientRect(),w=Math.min(330,window.innerWidth-24);setPos({left:Math.min(Math.max(12,r.left),window.innerWidth-w-12),top:r.bottom+10,width:w,...(r.bottom>window.innerHeight-170?{top:'auto',bottom:window.innerHeight-r.top+10}:{})});setOpen(true)}useEffect(()=>{if(!open)return;const close=e=>{if(!ref.current?.contains(e.target))setOpen(false)};const esc=e=>{if(e.key==='Escape')setOpen(false)};document.addEventListener('pointerdown',close);document.addEventListener('keydown',esc);window.addEventListener('scroll',close,true);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',esc);window.removeEventListener('scroll',close,true)}},[open]);return <span className="ip-term"><button ref={ref} type="button" aria-describedby={open?id:undefined} aria-expanded={open} onMouseEnter={show} onMouseLeave={()=>setOpen(false)} onFocus={show} onBlur={()=>setOpen(false)} onClick={show}>{term}<sup aria-hidden="true">ⓘ</sup></button>{open&&createPortal(<span id={id} role="tooltip" className="ip-term-popup" style={pos}>{tip??terms[key]}</span>,document.body)}</span>}
 export function Explain({children}){if(typeof children!=='string')return children;return children.split(regex).map((part,i)=>keys.some(k=>k.toLowerCase()===part.toLowerCase())?<Term key={i} term={part}/>:part)}
 const skip=new Set(['button','a','input','textarea','select','option','svg','code','pre','label']);
