@@ -110,26 +110,13 @@ cliNat:{title:'เปิด NAT บน R1',device:'R1 · แท็บ CLI',steps
 {p:'R1(config)#',c:'end',m:P,n:'กลับสู่โหมด #'},
 {p:'R1#',c:'show ip nat translations',o:'Pro  Inside global      Inside local       Outside local      Outside global\ntcp 203.0.113.2:1025   192.168.10.11:1025 8.8.8.8:80         8.8.8.8:80\ntcp 203.0.113.2:1026   192.168.10.12:1025 8.8.8.8:80         8.8.8.8:80',m:P,n:'Inside local คือ IP จริงของเครื่องภายในบริษัท Inside global คือ IP ที่อินเทอร์เน็ตมองเห็น PC1 และ PC2 ใช้ 203.0.113.2 เหมือนกัน แต่หมายเลขพอร์ตต่างกัน หมายเลขพอร์ตที่แสดงบนเครื่องของผู้เรียนอาจไม่ตรงกับตัวอย่างนี้'}
 ]},
-cliAcl:{title:'เขียน ACL 3 แบบและนำไปใช้บน R1',device:'R1 · แท็บ CLI',steps:[
-{p:'R1(config)#',c:'access-list 5 deny 192.168.20.0 0.0.0.255',m:G,n:'Standard ACL หมายเลข 5 (อยู่ในช่วง 1–99) ตรวจได้เฉพาะ IP ต้นทาง กฎนี้ห้ามวงการตลาด'},
-{p:'R1(config)#',c:'access-list 5 permit any',m:G,n:'อนุญาตข้อมูลที่เหลือทั้งหมด หากไม่มีกฎนี้ กฎ deny any ที่ซ่อนอยู่ท้ายสุดจะทิ้งข้อมูลทั้งหมด'},
-{p:'R1(config)#',c:'interface gigabitEthernet0/0.10',m:'Subinterface Configuration  ( (config-subif)# )',n:'Standard ACL ใช้ใกล้ปลายทาง คืออินเทอร์เฟซที่เชื่อมต่อกับวงบัญชี'},
-{p:'R1(config-subif)#',c:'ip access-group 5 out',m:'Subinterface Configuration  ( (config-subif)# )',n:'ใช้ ACL 5 ในทิศทางขาออก เพื่อตรวจข้อมูลก่อนส่งออกทางอินเทอร์เฟซนี้'},
-{p:'R1(config-subif)#',c:'exit',m:G,n:'กลับสู่โหมดแก้ไขค่า'},
-{p:'R1(config)#',c:'ip access-list extended BRANCH-IN',m:'Named ACL  ( (config-ext-nacl)# )',n:'สร้าง Extended ACL แบบตั้งชื่อ ซึ่งอ่านเข้าใจง่ายกว่าแบบหมายเลข และแก้ไขทีละกฎได้'},
-{p:'R1(config-ext-nacl)#',c:'permit tcp 192.168.30.0 0.0.0.255 host 192.168.10.5 eq 80',m:'Named ACL  ( (config-ext-nacl)# )',n:'อนุญาตให้สาขาเปิดเว็บ (TCP พอร์ต 80) ได้เฉพาะที่ Web Server คำว่า host 192.168.10.5 หมายถึง IP เดียว มีความหมายเท่ากับ Wildcard 0.0.0.0'},
-{p:'R1(config-ext-nacl)#',c:'deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255',m:'Named ACL  ( (config-ext-nacl)# )',n:'ห้ามสาขาเข้าถึงเครื่องอื่นทั้งหมดในวงบัญชี'},
-{p:'R1(config-ext-nacl)#',c:'permit ip any any',m:'Named ACL  ( (config-ext-nacl)# )',n:'อนุญาตข้อมูลที่เหลือ เช่น การออกอินเทอร์เน็ตของสาขา'},
-{p:'R1(config-ext-nacl)#',c:'exit',m:G,n:'กลับสู่โหมดแก้ไขค่า'},
-{p:'R1(config)#',c:'interface gigabitEthernet0/1',m:I,n:'Extended ACL ใช้ใกล้ต้นทาง คืออินเทอร์เฟซที่รับข้อมูลจากสาขา'},
-{p:'R1(config-if)#',c:'ip access-group BRANCH-IN in',m:I,n:'ใช้ในทิศทางขาเข้า เพื่อตรวจข้อมูลทันทีที่เข้ามาใน Router'},
-{p:'R1(config-if)#',c:'exit',m:G,n:'กลับสู่โหมดแก้ไขค่า'},
-{p:'R1(config)#',c:'access-list 10 permit 192.168.10.0 0.0.0.255',m:G,n:'สร้าง ACL สำหรับกำหนดว่าเครื่องใดเข้าตั้งค่า Router จากระยะไกลได้'},
-{p:'R1(config)#',c:'line vty 0 4',m:'Line Configuration  ( (config-line)# )',n:'VTY คือช่องทางเข้าตั้งค่าจากระยะไกลผ่าน Telnet หรือ SSH มีทั้งหมด 5 ช่อง (0–4)'},
-{p:'R1(config-line)#',c:'password nvc1234',m:'Line Configuration  ( (config-line)# )',n:'รหัสผ่านสำหรับเข้าทาง VTY'},
-{p:'R1(config-line)#',c:'login',m:'Line Configuration  ( (config-line)# )',n:'กำหนดให้ต้องใส่รหัสผ่านก่อนเข้าใช้งาน'},
-{p:'R1(config-line)#',c:'access-class 10 in',m:'Line Configuration  ( (config-line)# )',n:'อนุญาตให้เข้าตั้งค่าได้เฉพาะเครื่องในวงบัญชี (กับ VTY ใช้คำสั่ง access-class แทน ip access-group)'},
-{p:'R1(config-line)#',c:'end',m:P,n:'กลับสู่โหมด #'},
-{p:'R1#',c:'show access-lists',o:'Standard IP access list 5\n    10 deny 192.168.20.0 0.0.0.255 (4 match(es))\n    20 permit any (8 match(es))\nExtended IP access list BRANCH-IN\n    10 permit tcp 192.168.30.0 0.0.0.255 host 192.168.10.5 eq www (12 match(es))\n    20 deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255 (4 match(es))\n    30 permit ip any any (6 match(es))',m:P,n:'ตัวเลข match(es) บอกจำนวนครั้งที่ข้อมูลตรงกับกฎแต่ละข้อ ใช้ตรวจสอบว่ากฎทำงานจริงหรือไม่ ส่วนพอร์ต 80 จะแสดงเป็นคำว่า www'}
+cliAcl:{title:'เขียนรายชื่อ ACL และติดที่ R1',device:'R1 · แท็บ CLI',steps:[
+{p:'R1#',c:'configure terminal',m:G,n:'เข้าโหมดแก้ไขค่า'},
+{p:'R1(config)#',c:'access-list 5 deny 192.168.20.0 0.0.0.255',m:G,n:'รายชื่อเลข 5 บรรทัดแรก: ห้ามทุกเครื่องในวงการตลาด 192.168.20.x'},
+{p:'R1(config)#',c:'access-list 5 permit any',m:G,n:'บรรทัดที่สอง: เครื่องอื่นผ่านได้ทั้งหมด หากไม่มีบรรทัดนี้ บรรทัด deny any ที่ซ่อนอยู่ท้ายรายชื่อจะห้ามทุกเครื่อง'},
+{p:'R1(config)#',c:'interface gigabitEthernet0/0.10',m:'Subinterface Configuration  ( (config-subif)# )',n:'เลือกขาที่เป็นทางเข้าแผนกบัญชี'},
+{p:'R1(config-subif)#',c:'ip access-group 5 out',m:'Subinterface Configuration  ( (config-subif)# )',n:'ติดรายชื่อเลข 5 ที่ขานี้ เพื่อตรวจข้อมูลที่กำลังออกจาก R1 เข้าไปในแผนกบัญชี'},
+{p:'R1(config-subif)#',c:'end',m:P,n:'กลับสู่โหมด #'},
+{p:'R1#',c:'show access-lists',o:'Standard IP access list 5\n    10 deny 192.168.20.0 0.0.0.255 (4 match(es))\n    20 permit any (4 match(es))',m:P,n:'เลข 10 และ 20 คือเลขบรรทัดที่ Router ใส่ให้เอง ตัวเลข match(es) คือจำนวนครั้งที่มีข้อมูลตรงกับบรรทัดนั้น'}
 ]}
 };

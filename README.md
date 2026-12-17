@@ -95,7 +95,6 @@ node --test tests/ipMath.test.mjs
 - `/#pt-packet-stp-ex` แบบฝึกหัด STP และ EtherChannel
 - `/#pt-packet-nat` Lab 8 ออกอินเทอร์เน็ตด้วย NAT
 - `/#pt-packet-acl` Lab 9 Standard / Extended ACL และ access-class
-- `/#pt-packet-midterm` ทบทวนก่อนสอบกลางภาค
 
 
 ### บทแนวคิดก่อน Lab
