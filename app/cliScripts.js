@@ -114,9 +114,9 @@ cliAcl:{title:'เขียนรายชื่อ ACL และติดที
 {p:'R1#',c:'configure terminal',m:G,n:'เข้าโหมดแก้ไขค่า'},
 {p:'R1(config)#',c:'access-list 5 deny 192.168.20.0 0.0.0.255',m:G,n:'รายชื่อเลข 5 บรรทัดแรก: ห้ามทุกเครื่องในวงการตลาด 192.168.20.x'},
 {p:'R1(config)#',c:'access-list 5 permit any',m:G,n:'บรรทัดที่สอง: เครื่องอื่นผ่านได้ทั้งหมด หากไม่มีบรรทัดนี้ บรรทัด deny any ที่ซ่อนอยู่ท้ายรายชื่อจะห้ามทุกเครื่อง'},
-{p:'R1(config)#',c:'interface gigabitEthernet0/0.10',m:'Subinterface Configuration  ( (config-subif)# )',n:'เลือกขาที่เป็นทางเข้าแผนกบัญชี'},
-{p:'R1(config-subif)#',c:'ip access-group 5 out',m:'Subinterface Configuration  ( (config-subif)# )',n:'ติดรายชื่อเลข 5 ที่ขานี้ เพื่อตรวจข้อมูลที่กำลังออกจาก R1 เข้าไปในแผนกบัญชี'},
-{p:'R1(config-subif)#',c:'end',m:P,n:'กลับสู่โหมด #'},
+{p:'R1(config)#',c:'interface gigabitEthernet0/0',m:I,n:'เลือกขา Gig0/0 ซึ่งต่อกับแผนกบัญชี'},
+{p:'R1(config-if)#',c:'ip access-group 5 out',m:I,n:'ติดรายชื่อเลข 5 ที่ขานี้ เพื่อตรวจข้อมูลที่กำลังออกจาก R1 เข้าไปในแผนกบัญชี'},
+{p:'R1(config-if)#',c:'end',m:P,n:'กลับสู่โหมด #'},
 {p:'R1#',c:'show access-lists',o:'Standard IP access list 5\n    10 deny 192.168.20.0 0.0.0.255 (4 match(es))\n    20 permit any (4 match(es))',m:P,n:'เลข 10 และ 20 คือเลขบรรทัดที่ Router ใส่ให้เอง ตัวเลข match(es) คือจำนวนครั้งที่มีข้อมูลตรงกับบรรทัดนั้น'}
 ]}
 };
